@@ -4,8 +4,10 @@ import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
-import { imageSize, projects, site } from './content'
+import { contentFor, imageSize } from './content'
 import { routes } from './routes'
+
+const { projects, site } = contentFor('it')
 
 beforeAll(() => {
   // jsdom non implementa lo scroll.

@@ -1,6 +1,12 @@
+import type { Lang } from '../i18n/locale'
 import imageSizes from './imageSizes.json'
-import projectsData from './projects.json'
-import siteData from './site.json'
+import projectsEn from './projects.en.json'
+import projectsIt from './projects.json'
+import siteEn from './site.en.json'
+import siteIt from './site.json'
+import type uiIt from './ui.it.json'
+
+export type UiText = typeof uiIt
 
 export interface ProjectImage {
   src: string
@@ -35,20 +41,25 @@ export interface Project {
   disclaimer?: string
 }
 
-export const site = siteData
-
-export const projects: Project[] = [...(projectsData as Project[])].sort((a, b) => a.order - b.order)
-
-export const featuredProjects = projects.filter((project) => project.featured)
-
-export function findProject(slug: string | undefined) {
-  return projects.find((project) => project.slug === slug)
+function build(site: typeof siteIt, data: Project[]) {
+  const projects = [...data].sort((a, b) => a.order - b.order)
+  return {
+    site,
+    projects,
+    featuredProjects: projects.filter((project) => project.featured),
+    findProject: (slug: string | undefined) => projects.find((project) => project.slug === slug),
+    /** Progetto successivo per `order`; dall'ultimo si torna al primo. */
+    nextProject: (current: Project) => projects[(projects.indexOf(current) + 1) % projects.length],
+  }
 }
 
-/** Progetto successivo per `order`; dall'ultimo si torna al primo. */
-export function nextProject(current: Project) {
-  return projects[(projects.indexOf(current) + 1) % projects.length]
+/** Contenuti per lingua: stessi slug, stesso ordine, stessa forma (lo controllano tipi e test). */
+const CONTENT: Record<Lang, ReturnType<typeof build>> = {
+  it: build(siteIt, projectsIt as Project[]),
+  en: build(siteEn, projectsEn as Project[]),
 }
+
+export const contentFor = (lang: Lang) => CONTENT[lang]
 
 /** Dimensioni reali dei file in public/img, per riservare lo spazio prima del caricamento. */
 export function imageSize(src: string): { width: number; height: number } | undefined {

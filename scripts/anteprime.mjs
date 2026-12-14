@@ -1,14 +1,18 @@
-// Disegna le immagini di anteprima (1200x630) in public/og/. Si esegue a mano quando cambiano titoli o immagini:
+// Disegna le immagini di anteprima (1200x630) in public/og/ e public/og/en/. Si esegue a mano quando cambiano titoli o immagini:
 //   node scripts/anteprime.mjs      (richiede Google Chrome e macOS per la conversione in JPEG)
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-const site = JSON.parse(readFileSync('src/content/site.json', 'utf8'))
-const projects = JSON.parse(readFileSync('src/content/projects.json', 'utf8'))
+const json = (name) => JSON.parse(readFileSync(`src/content/${name}.json`, 'utf8'))
+// L'italiano in public/og/, l'inglese in public/og/en/.
+const LANGS = [
+  { folder: 'public/og', site: json('site'), projects: json('projects') },
+  { folder: 'public/og/en', site: json('site.en'), projects: json('projects.en') },
+]
 const file = (path) => pathToFileURL(resolve(path)).href
 const font = file('node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2')
 const img = (path) => `<img src="${file('public/img/' + path)}">`
@@ -26,7 +30,7 @@ const looks = {
   'java-bike-rental': ['#c8f25a', INK, 'Bici', 'word'],
 }
 
-const cards = [
+const cardsOf = ({ site, projects }) => [
   { name: 'sito', bg: '#2a2fd4', fg: WHITE, title: site.hero.title, text: site.hero.subtitle, art: '', kind: 'name' },
   ...projects.map((p) => {
     const [bg, fg, art, kind] = looks[p.slug]
@@ -34,7 +38,7 @@ const cards = [
   }),
 ]
 
-const html = ({ bg, fg, title, art, kind, text }) => `<!doctype html><meta charset="utf-8"><style>
+const html = ({ bg, fg, title, art, kind, text }, author) => `<!doctype html><meta charset="utf-8"><style>
 @font-face { font-family: A; font-weight: 100 900; font-stretch: 62% 125%; src: url('${font}'); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: ${bg}; color: ${fg}; font-family: A; }
@@ -56,15 +60,19 @@ h1 { position: absolute; left: 70px; top: 64px; width: 1060px; font-weight: 900;
 body.has-formula .text { display: none; }
 body.has-name h1 { font-size: 150px; top: 80px; width: 900px; text-transform: uppercase; }
 </style><body class="has-${kind}"><h1>${title}</h1><div class="art ${kind}">${art}</div><p class="text">${text}</p>
-<p class="by">${kind === 'name' ? 'niccolorivera.github.io' : site.hero.title}</p></body>`
+<p class="by">${kind === 'name' ? 'niccolorivera.github.io' : author}</p></body>`
 
-const work = mkdtempSync(join(tmpdir(), 'og-'))
-for (const card of cards) {
-  const page = join(work, `${card.name}.html`)
-  const png = join(work, `${card.name}.png`)
-  writeFileSync(page, html(card))
-  execFileSync(CHROME, ['--headless', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
-    '--virtual-time-budget=3000', '--window-size=1200,630', `--screenshot=${png}`, pathToFileURL(page).href], { stdio: 'ignore' })
-  execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '82', png, '--out', `public/og/${card.name}.jpg`], { stdio: 'ignore' })
+for (const content of LANGS) {
+  const work = mkdtempSync(join(tmpdir(), 'og-'))
+  mkdirSync(content.folder, { recursive: true })
+  const cards = cardsOf(content)
+  for (const card of cards) {
+    const page = join(work, `${card.name}.html`)
+    const png = join(work, `${card.name}.png`)
+    writeFileSync(page, html(card, content.site.hero.title))
+    execFileSync(CHROME, ['--headless', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
+      '--virtual-time-budget=3000', '--window-size=1200,630', `--screenshot=${png}`, pathToFileURL(page).href], { stdio: 'ignore' })
+    execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '82', png, '--out', `${content.folder}/${card.name}.jpg`], { stdio: 'ignore' })
+  }
+  console.log(`${cards.length} anteprime in ${content.folder}/`)
 }
-console.log(`${cards.length} anteprime in public/og/`)

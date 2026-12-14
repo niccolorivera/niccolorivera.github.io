@@ -1,0 +1,540 @@
+[
+  {
+    "slug": "unimarket",
+    "title": "UniMarket",
+    "summary": "Bachelor's thesis: a university marketplace in PHP and MySQL with deliberate vulnerabilities, and its fixed version.",
+    "context": "Bachelor's degree thesis, University of Turin",
+    "tags": [
+      "PHP",
+      "MySQL",
+      "Web security",
+      "OWASP Top 10"
+    ],
+    "featured": true,
+    "order": 1,
+    "sections": [
+      {
+        "heading": "The project",
+        "body": "UniMarket is a university marketplace written in PHP and MySQL into which I deliberately introduced some vulnerabilities, in order to study them in a complete application. I then built UniMarketSicuro, the fixed copy. The application includes a built-in Security Lab."
+      }
+    ],
+    "facts": [
+      {
+        "label": "Vulnerabilities",
+        "value": "6, across 5 OWASP Top 10 categories"
+      },
+      {
+        "label": "Versions",
+        "value": "UniMarket (vulnerable) and UniMarketSicuro (fixed)"
+      },
+      {
+        "label": "Technologies",
+        "value": "PHP, MySQL"
+      }
+    ],
+    "disclaimer": "The vulnerable version is intentional: it is a local study environment and is not published online.",
+    "countermeasures": {
+      "heading": "Six problems, six answers",
+      "intro": "There are six vulnerabilities, falling into five OWASP Top 10 categories. In the fixed version I applied these countermeasures.",
+      "items": [
+        {
+          "risk": "SQL Injection",
+          "fix": "Prepared statements for queries"
+        },
+        {
+          "risk": "IDOR / Broken Access Control",
+          "fix": "Ownership checks on resources"
+        },
+        {
+          "risk": "Stored XSS",
+          "fix": "htmlspecialchars on output"
+        },
+        {
+          "risk": "Plaintext passwords",
+          "fix": "password_hash for passwords"
+        },
+        {
+          "risk": "Configuration errors and CSRF",
+          "fix": "CSRF tokens in requests"
+        },
+        {
+          "risk": "Insecure file upload",
+          "fix": "MIME type checks on uploaded files"
+        }
+      ]
+    },
+    "images": [
+      {
+        "src": "/img/unimarket/home.png",
+        "alt": "UniMarket home page: an invitation to buy, sell and swap books, notes and private tutoring between students, with a search of the listings",
+        "caption": "The home page, with the search across listings."
+      },
+      {
+        "src": "/img/unimarket/security-lab.png",
+        "alt": "Security Lab in the fixed version: study scenario, comparison between the vulnerable and the secure version, and a card on SQL Injection with the pages involved",
+        "caption": "The built-in Security Lab, in the fixed copy UniMarketSicuro."
+      },
+      {
+        "src": "/img/unimarket/annunci.png",
+        "alt": "List of the latest listings: a private law book, digital sociology notes and a scientific calculator",
+        "caption": "The latest listings posted in the local environment."
+      }
+    ]
+  },
+  {
+    "slug": "smart-document-ai",
+    "title": "Smart Document AI",
+    "summary": "Fine-tuning DistilBERT for sentiment analysis, and a RAG chat for querying documents locally.",
+    "context": "Project for the Large Language Models course",
+    "tags": [
+      "Python",
+      "DistilBERT",
+      "RAG",
+      "Ollama",
+      "FAISS",
+      "Streamlit"
+    ],
+    "featured": true,
+    "order": 2,
+    "sections": [
+      {
+        "heading": "Fine-tuning",
+        "body": "I trained distilbert-base-uncased to classify reviews from the IMDb dataset as positive or negative, comparing two learning rates over 2 epochs each. I chose DistilBERT because it is lightweight and can run on a laptop. Hardware limits meant I had to reduce the dataset: the metrics should be read in that context."
+      },
+      {
+        "heading": "Results",
+        "body": "With a learning rate of 5e-5, accuracy and F1 are slightly higher. With 2e-5 the evaluation loss is lower and training proved more stable. The charts show the training loss, which differs from the evaluation loss reported in the figures."
+      },
+      {
+        "heading": "RAG pipeline",
+        "body": "The second part is a chat for querying PDF, TXT and Markdown documents. The documents are split into chunks, turned into embeddings and indexed with FAISS; the retrieved chunks are passed to a model run with Ollama. Retrieval is hybrid: it combines semantic similarity with keyword matching. In the Streamlit interface you can upload and select documents and see the retrieved context. I used zero-shot and few-shot prompts."
+      },
+      {
+        "heading": "Limitations",
+        "body": "The splitting of documents into chunks is simple, there is no advanced reranking and the FAISS index is not saved."
+      }
+    ],
+    "facts": [
+      {
+        "label": "GitHub repository",
+        "value": "Contains only the README"
+      }
+    ],
+    "images": [
+      {
+        "src": "/img/smart-document-ai/lr_2e-5_loss.png",
+        "alt": "Chart of the training loss with learning rate 2e-5: from about 0.69 to about 0.28 over 250 steps"
+      },
+      {
+        "src": "/img/smart-document-ai/lr_5e-5_loss.png",
+        "alt": "Chart of the training loss with learning rate 5e-5: from about 0.71 to about 0.28 over 250 steps, with fluctuations"
+      }
+    ],
+    "github": "https://github.com/niccolorivera/llm-chatbot-finetuning",
+    "table": {
+      "caption": "The two learning rates compared, 2 epochs each.",
+      "columns": [
+        "Learning rate 2e-5",
+        "Learning rate 5e-5"
+      ],
+      "rows": [
+        [
+          "Accuracy",
+          "0.833",
+          "0.837"
+        ],
+        [
+          "F1",
+          "0.841",
+          "0.846"
+        ],
+        [
+          "Evalu\u00adation loss",
+          "0.376",
+          "0.486"
+        ]
+      ]
+    },
+    "steps": {
+      "heading": "The path of a document",
+      "items": [
+        "PDF, TXT, Markdown",
+        "Chunking",
+        "Embeddings",
+        "FAISS index",
+        "Model with Ollama"
+      ]
+    }
+  },
+  {
+    "slug": "sidequest",
+    "title": "SideQuest",
+    "summary": "A mobile app concept that suggests micro-activities based on your energy and free time, without applying pressure.",
+    "context": "Interaction design concept, university exercise",
+    "tags": [
+      "Interaction design",
+      "UX/UI",
+      "Calm technology",
+      "Figma",
+      "Concept"
+    ],
+    "featured": true,
+    "order": 3,
+    "sections": [
+      {
+        "heading": "The idea",
+        "body": "SideQuest is an app concept that fits short, light activities into the free gaps in the day, without interrupting commitments. It takes into account energy, available time and keeping up a routine."
+      },
+      {
+        "heading": "Design choices",
+        "body": "I drew on calm technology and low-pressure UX. Missions are suggestions rather than rigid goals, the app explains why it is proposing an activity at that moment, the timer is only a guide and there are no competitive mechanics."
+      },
+      {
+        "heading": "The flow",
+        "body": "There are seven screens: Home, Daily energy, Timeline, Mission detail, Active mission, Mission completed and Progress. The names, times and values shown are sample data."
+      },
+      {
+        "heading": "Possible developments",
+        "body": "Integration with wearable devices, sleep tracking, calendar synchronisation and personalised suggestions using machine learning. None of these features has been built."
+      }
+    ],
+    "facts": [
+      {
+        "label": "Type",
+        "value": "Concept"
+      },
+      {
+        "label": "Screens",
+        "value": "7"
+      },
+      {
+        "label": "GitHub repository",
+        "value": "Contains only the README"
+      }
+    ],
+    "images": [
+      {
+        "src": "/img/sidequest/Homepage.png",
+        "alt": "Home with current energy, upcoming commitments, suggested mission and progress for today",
+        "caption": "Home"
+      },
+      {
+        "src": "/img/sidequest/EnergyScreen.png",
+        "alt": "Energy screen with a chart of how the day is going and a suggestion",
+        "caption": "Daily energy"
+      },
+      {
+        "src": "/img/sidequest/DailyTimeline.png",
+        "alt": "Timeline of the day with commitments, suggested mission and a possible drop in energy",
+        "caption": "Timeline"
+      },
+      {
+        "src": "/img/sidequest/MissionDetail.png",
+        "alt": "Mission detail with duration, intensity, effect on energy and the reasons for the suggestion",
+        "caption": "Mission detail"
+      },
+      {
+        "src": "/img/sidequest/ActiveMission.png",
+        "alt": "Mission in progress with a guide timer and buttons to complete, pause or cancel",
+        "caption": "Active mission"
+      },
+      {
+        "src": "/img/sidequest/MissionComplete.png",
+        "alt": "Mission completed with energy before and after and a summary of today",
+        "caption": "Mission completed"
+      },
+      {
+        "src": "/img/sidequest/ProgressScreen.png",
+        "alt": "Weekly progress with activities done, active minutes and energy trend",
+        "caption": "Progress"
+      }
+    ],
+    "github": "https://github.com/niccolorivera/sidequest-adaptive-wellbeing-app",
+    "disclaimer": "SideQuest is a concept, not a published app.",
+    "steps": {
+      "heading": "No pressure",
+      "items": [
+        "Suggestions, not rigid goals",
+        "The app explains why it proposes an activity",
+        "The timer is only a guide",
+        "No competitive mechanics"
+      ]
+    }
+  },
+  {
+    "slug": "agenda-smart",
+    "title": "Agenda Smart",
+    "summary": "Design of a system that helps you decide how to use your time, from user research to hybrid recommendation.",
+    "context": "Concept for Interaction Design and Recommendation System",
+    "tags": [
+      "User research",
+      "Interaction design",
+      "Recommendation system",
+      "Concept"
+    ],
+    "featured": true,
+    "order": 4,
+    "sections": [
+      {
+        "heading": "The problem",
+        "body": "Deciding how to use your time, while balancing study or work, wellbeing and rest, can be tiring. Agenda Smart is the conceptual design of a system that suggests activities in a contextual, non-judgemental way, leaving the decision to the person."
+      },
+      {
+        "heading": "Research and design",
+        "body": "The work includes analysis of the problem, qualitative and quantitative user research with interviews and questionnaires, personas, requirements definition, usage scenarios and low-fidelity prototypes."
+      },
+      {
+        "heading": "The recommendation model",
+        "body": "The system is conceived as a hybrid: one knowledge-based part and one item-based collaborative filtering part. It considers personal goals, available time, energy and wellbeing. Activities are ranked using the score I = (S·w1) + (H·w2) − (T·w3)."
+      },
+      {
+        "heading": "Project status",
+        "body": "It is a concept: I described the model and the interaction, not a working application."
+      }
+    ],
+    "facts": [
+      {
+        "label": "Type",
+        "value": "Concept"
+      },
+      {
+        "label": "Approach",
+        "value": "User-Centred Design and hybrid recommendation"
+      },
+      {
+        "label": "GitHub repository",
+        "value": "Contains only the README"
+      }
+    ],
+    "github": "https://github.com/niccolorivera/agenda-smart-ux-case-study",
+    "formula": "I = (S·w1) + (H·w2) − (T·w3)",
+    "steps": {
+      "heading": "From research to prototypes",
+      "items": [
+        "Problem analysis",
+        "Interviews and questionnaires",
+        "Personas",
+        "Requirements",
+        "Usage scenarios",
+        "Low-fidelity prototypes"
+      ]
+    }
+  },
+  {
+    "slug": "campagna-beauty",
+    "title": "Beauty campaign with generative AI",
+    "summary": "Visual identity, social content and a mock profile in React for an invented beauty brand, using generative AI.",
+    "context": "Branding and front-end project",
+    "tags": [
+      "Generative AI",
+      "Branding",
+      "React",
+      "Vite",
+      "Tailwind"
+    ],
+    "featured": false,
+    "order": 5,
+    "sections": [
+      {
+        "heading": "The project",
+        "body": "I invented a beauty brand and created its communication with generative AI tools: visual identity, social media content, mock-ups and video."
+      },
+      {
+        "heading": "The simulated profile",
+        "body": "To show the content in context, I used React, Vite and Tailwind to build a mock profile inspired by a social network."
+      }
+    ],
+    "facts": [
+      {
+        "label": "Brand",
+        "value": "Invented"
+      },
+      {
+        "label": "GitHub repository",
+        "value": "Contains only the README"
+      }
+    ],
+    "images": [
+      {
+        "src": "/img/campagna-beauty/1.png",
+        "alt": "Close-up of a woman bringing a burgundy lipstick in a black and gold case to her lips"
+      },
+      {
+        "src": "/img/campagna-beauty/2.png",
+        "alt": "Two hands hold the lipstick apart from its black case, against a burgundy background"
+      },
+      {
+        "src": "/img/campagna-beauty/3.png",
+        "alt": "Red wine is poured from the lipstick case into a glass"
+      }
+    ],
+    "github": "https://github.com/niccolorivera/ai-beauty-brand-campaign",
+    "disclaimer": "The brand is invented. The profile is a simulation inspired by a social network: it is not a real account and is not affiliated with any platform."
+  },
+  {
+    "slug": "bi-automotive",
+    "title": "Business intelligence for a car dealership",
+    "summary": "From the E-R model to a MySQL database, a data warehouse and data mining with WEKA for a car dealership.",
+    "context": "Project for the Elements of Database and Data Mining course, academic year 2025/2026",
+    "tags": [
+      "MySQL",
+      "Data warehouse",
+      "OLAP",
+      "Data mining",
+      "WEKA",
+      "Excel"
+    ],
+    "featured": false,
+    "order": 6,
+    "sections": [
+      {
+        "heading": "The database",
+        "body": "I modelled the management of a car dealership with an E-R diagram, restructured it into a relational model and implemented it in MySQL, with queries on sales by make and on customers."
+      },
+      {
+        "heading": "Data warehouse and OLAP",
+        "body": "I built a data warehouse with a snowflake schema, with a sales fact table. In Excel I analysed revenue with pivot tables: a slice on the year, with sales broken down by make, and a drill-down from year to month, by payment method."
+      },
+      {
+        "heading": "Data mining",
+        "body": "Using WEKA I clustered 300 instances with K-Means, choosing 3 clusters with the elbow method. I then tried to predict the payment method from amount and make, comparing the J48 decision tree with Naive Bayes using 10-fold cross-validation. J48 achieved slightly better results, and in its rules the amount is the most discriminating variable."
+      }
+    ],
+    "facts": [
+      {
+        "label": "GitHub repository",
+        "value": "Contains only the README"
+      }
+    ],
+    "github": "https://github.com/niccolorivera/automotive-business-intelligence-system",
+    "motif": "OLAP",
+    "table": {
+      "caption": "Predicting the payment method from amount and make: 10-fold cross-validation, 300 instances.",
+      "columns": [
+        "J48",
+        "Naive Bayes"
+      ],
+      "rows": [
+        [
+          "Accuracy",
+          "71.67%",
+          "70.00%"
+        ],
+        [
+          "F-measure",
+          "0.717",
+          "0.699"
+        ]
+      ]
+    },
+    "steps": {
+      "heading": "From model to data mining",
+      "items": [
+        "E-R model",
+        "Relational model",
+        "MySQL",
+        "Snowflake data warehouse",
+        "OLAP in Excel",
+        "Data mining with WEKA"
+      ]
+    }
+  },
+  {
+    "slug": "webapp-php",
+    "title": "PHP web app with admin area",
+    "summary": "A group project by three people: a PHP and MySQL application with registration, login, service management and search.",
+    "context": "Web development group project",
+    "tags": [
+      "PHP",
+      "MySQL",
+      "CRUD"
+    ],
+    "featured": false,
+    "order": 7,
+    "sections": [
+      {
+        "heading": "What it does",
+        "body": "The application lets users register, sign in with a session and change their password. It includes creating, reading, editing and deleting services, search and an admin area."
+      },
+      {
+        "heading": "Known limitation",
+        "body": "Passwords are not hashed. For this reason the application is not available online as a demo."
+      }
+    ],
+    "facts": [
+      {
+        "label": "Authors",
+        "value": "Group project, three people"
+      },
+      {
+        "label": "Technologies",
+        "value": "PHP, MySQL"
+      },
+      {
+        "label": "GitHub repository",
+        "value": "Contains only the README"
+      }
+    ],
+    "github": "https://github.com/niccolorivera/php-mysql-admin-dashboard-webapp",
+    "disclaimer": "Passwords are not protected with hashing: the project should not be used with real data.",
+    "motif": "CRUD",
+    "words": [
+      "Registration",
+      "Login",
+      "Password change",
+      "Services",
+      "Search",
+      "Admin area"
+    ]
+  },
+  {
+    "slug": "java-bike-rental",
+    "title": "Java Bike Rental System",
+    "summary": "A Java simulation of a bicycle rental service, built on the principles of object-oriented programming.",
+    "context": "Object-oriented programming project",
+    "tags": [
+      "Java",
+      "OOP",
+      "Collections"
+    ],
+    "featured": false,
+    "order": 8,
+    "sections": [
+      {
+        "heading": "What it does",
+        "body": "The program simulates a rental service: users are created, bicycles are registered, a rental is made and the data is displayed in sorted order."
+      },
+      {
+        "heading": "Structure",
+        "body": "The base class Bici is extended for electric bicycles and for those that cannot be lent out. Persona and Noleggio manage users and rentals. To organise and sort the data I used Java collections and Comparators."
+      },
+      {
+        "heading": "Possible improvements",
+        "body": "A graphical interface, data persistence in a database and more complete error handling."
+      }
+    ],
+    "facts": [
+      {
+        "label": "Language",
+        "value": "Java"
+      },
+      {
+        "label": "GitHub repository",
+        "value": "Contains only the README"
+      }
+    ],
+    "github": "https://github.com/niccolorivera/java-bike-rental-system",
+    "motif": "Bici",
+    "classes": {
+      "root": "Bici",
+      "children": [
+        "Electric bicycles",
+        "Non-loanable bicycles"
+      ],
+      "others": [
+        "Persona",
+        "Noleggio"
+      ]
+    }
+  }
+]

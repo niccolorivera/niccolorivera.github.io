@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import type { Plugin } from 'vite'
 import { defineConfig } from 'vitest/config'
 import site from './src/content/site.json' with { type: 'json' }
+import ui from './src/content/ui.it.json' with { type: 'json' }
 
 const escapeHtml = (text: string) =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -14,6 +15,7 @@ function siteContentInHtml(): Plugin {
     subtitle: site.hero.subtitle,
     email: site.contacts.email,
     github: site.contacts.github,
+    noscript: ui.noscript,
   }
   return {
     name: 'site-content-in-html',

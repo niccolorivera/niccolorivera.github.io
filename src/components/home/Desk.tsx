@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router'
-import { imageSize, site, type Project } from '../../content'
+import { imageSize, type Project } from '../../content'
+import { fill } from '../../i18n/locale'
+import { useI18n } from '../../i18n/useI18n'
 import { PageHeading } from '../PageHeading'
 import { DeskWindow, keepInside, type Offset } from './DeskWindow'
 
@@ -75,6 +77,7 @@ function useTravel(desk: React.RefObject<HTMLDivElement | null>, layout: unknown
 }
 
 export function Desk({ projects }: { projects: Project[] }) {
+  const { t, site, to } = useI18n()
   const [offsets, setOffsets] = useState<Record<string, Offset>>({})
   const [order, setOrder] = useState(() => projects.map((p) => p.slug).reverse())
   const [tidy, setTidy] = useState(false)
@@ -121,13 +124,15 @@ export function Desk({ projects }: { projects: Project[] }) {
           <span>{firstName} </span>
           <span>{lastName.join(' ')}</span>
         </PageHeading>
-        <ul className="desk-windows" aria-label="Finestre dei progetti, spostabili">
+        <ul className="desk-windows" aria-label={t.projectWindows}>
           {projects.map((project, index) => (
             <DeskWindow
               key={project.slug}
               slot={index + 1}
               title={project.title}
-              to={`/progetti/${project.slug}`}
+              to={to(`/progetti/${project.slug}`)}
+              moveLabel={fill(t.moveWindow, { title: project.title })}
+              openLabel={fill(t.openProject, { title: project.title })}
               helpId={HELP_ID}
               offset={offsets[project.slug] ?? ORIGIN}
               stack={order.indexOf(project.slug) + 1}
@@ -145,14 +150,14 @@ export function Desk({ projects }: { projects: Project[] }) {
         <div>
           <p className="max-w-measure text-lg leading-snug">{site.hero.subtitle}</p>
           <p id={HELP_ID} className="label mt-2">
-            Trascina le finestre dalla barra. Da tastiera: Tab sulla barra, poi le frecce; Esc la rimette a posto.
+            {t.windowsHelp}
           </p>
         </div>
-        <nav aria-label="Progetti in evidenza">
+        <nav aria-label={t.featuredProjects}>
           <ul className="flex flex-wrap gap-x-6">
             {projects.map((project) => (
               <li key={project.slug}>
-                <Link to={`/progetti/${project.slug}`} className="text-link inline-flex min-h-target items-center font-bold">
+                <Link to={to(`/progetti/${project.slug}`)} className="text-link inline-flex min-h-target items-center font-bold">
                   {project.title}
                 </Link>
               </li>
@@ -160,7 +165,7 @@ export function Desk({ projects }: { projects: Project[] }) {
           </ul>
         </nav>
         <button type="button" className="text-button justify-self-start" onClick={toggleTidy}>
-          {tidy ? 'Sparpaglia le finestre' : 'Metti in fila'}
+          {tidy ? t.scatter : t.tidy}
         </button>
       </div>
     </div>

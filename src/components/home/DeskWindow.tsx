@@ -46,6 +46,8 @@ interface DeskWindowProps {
   slot: number
   title: string
   to: string
+  moveLabel: string
+  openLabel: string
   offset: Offset
   stack: number
   helpId: string
@@ -55,7 +57,7 @@ interface DeskWindowProps {
   children: ReactNode
 }
 
-export function DeskWindow({ slot, title, to, offset, stack, helpId, style, onMove, onRaise, children }: DeskWindowProps) {
+export function DeskWindow({ slot, title, to, moveLabel, openLabel, offset, stack, helpId, style, onMove, onRaise, children }: DeskWindowProps) {
   const [dragging, setDragging] = useState(false)
   const drag = useRef<{ id: number; x: number; y: number; origin: Offset; area: ReturnType<typeof limits> } | null>(null)
   const moved = useRef(false)
@@ -133,7 +135,7 @@ export function DeskWindow({ slot, title, to, offset, stack, helpId, style, onMo
       <button
         type="button"
         className="window-bar"
-        aria-label={`Sposta la finestra ${title}`}
+        aria-label={moveLabel}
         aria-describedby={helpId}
         onKeyDown={handleKeyDown}
       >
@@ -142,7 +144,7 @@ export function DeskWindow({ slot, title, to, offset, stack, helpId, style, onMo
           <path d="M1 3h12M1 7h12M1 11h12" />
         </svg>
       </button>
-      <Link to={to} className="window-body" aria-label={`Apri ${title}`} draggable={false}>
+      <Link to={to} className="window-body" aria-label={openLabel} draggable={false}>
         {children}
       </Link>
     </li>

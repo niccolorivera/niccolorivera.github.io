@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import type { Project } from '../../content'
+import { fill } from '../../i18n/locale'
+import { useI18n } from '../../i18n/useI18n'
 import { Shot } from '../Shot'
 import { DataTable } from './DataTable'
 
@@ -32,9 +34,11 @@ function Charts({ project, zoom }: VisualProps) {
 }
 
 function Phones({ project, zoom }: VisualProps) {
+  const { t } = useI18n()
+
   return (
     // Elenco scorrevole: deve essere raggiungibile da tastiera.
-    <ul className="phones" tabIndex={0} aria-label={`Schermate di ${project.title}`}>
+    <ul className="phones" tabIndex={0} aria-label={fill(t.screensOf, { title: project.title })}>
       {project.images?.map((image) => (
         <li key={image.src} className="flex flex-col gap-3">
           <Shot image={image} zoom={zoom} className="shot" />
@@ -55,6 +59,7 @@ function Posters({ project, zoom }: VisualProps) {
 
 /** Senza immagini: la formula del modello è il soggetto. */
 function Formula({ project }: VisualProps) {
+  const { t } = useI18n()
   if (!project.formula) return null
   const [left, right] = project.formula.split('=')
   const terms = right.trim().split(/ (?=[+−] )/)
@@ -69,7 +74,7 @@ function Formula({ project }: VisualProps) {
           </span>
         ))}
       </p>
-      <figcaption className="lead mt-6">Il punteggio con cui il modello ordina le attività.</figcaption>
+      <figcaption className="lead mt-6">{t.scoreCaption}</figcaption>
     </figure>
   )
 }
@@ -79,8 +84,10 @@ function Results({ project }: VisualProps) {
 }
 
 function Words({ project }: VisualProps) {
+  const { t } = useI18n()
+
   return (
-    <ul className="words wide" aria-label="Funzioni">
+    <ul className="words wide" aria-label={t.features}>
       {project.words?.map((word) => <li key={word}>{word}</li>)}
     </ul>
   )
@@ -88,6 +95,7 @@ function Words({ project }: VisualProps) {
 
 /** La gerarchia delle classi, disegnata con il testo. */
 function Classes({ project }: VisualProps) {
+  const { t } = useI18n()
   const { classes } = project
   if (!classes) return null
 
@@ -95,12 +103,12 @@ function Classes({ project }: VisualProps) {
     <figure className="wide">
       <div className="tree">
         <p className="tree-root">{classes.root}</p>
-        <ul aria-label={`Estendono ${classes.root}`}>
+        <ul aria-label={fill(t.extendsClass, { root: classes.root })}>
           {classes.children.map((name) => <li key={name}>{name}</li>)}
         </ul>
       </div>
       <figcaption className="lead mt-8">
-        La classe base {classes.root} e le sue estensioni. {classes.others.join(' e ')} gestiscono utenti e noleggi.
+        {fill(t.classesCaption, { root: classes.root, others: classes.others.join(t.and) })}
       </figcaption>
     </figure>
   )

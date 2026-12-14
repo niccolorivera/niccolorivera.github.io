@@ -1,7 +1,8 @@
 import { Link } from 'react-router'
-import { nextProject, type Project } from '../../content'
+import type { Project } from '../../content'
 import { fieldOf } from '../../content/themes'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
+import { useI18n } from '../../i18n/useI18n'
 import { ExternalLink } from '../ExternalLink'
 import { PageHeading } from '../PageHeading'
 import { Shot } from '../Shot'
@@ -11,6 +12,8 @@ import { titleSize } from './titleSize'
 import { ProjectVisual } from './visuals'
 
 function Countermeasures({ data }: { data: NonNullable<Project['countermeasures']> }) {
+  const { t } = useI18n()
+
   return (
     <section aria-labelledby="contromisure" className="field field-cobalt py-section">
       <div className="wide flex flex-col gap-12">
@@ -21,8 +24,8 @@ function Countermeasures({ data }: { data: NonNullable<Project['countermeasures'
         <div>
           {/* Intestazioni visive delle colonne: termini e definizioni bastano a chi ascolta. */}
           <p aria-hidden="true" className="ledger-head label hidden pb-3 lg:grid">
-            <span>Vulnerabilità</span>
-            <span>Contromisura</span>
+            <span>{t.vulnerability}</span>
+            <span>{t.countermeasure}</span>
           </p>
           <dl className="ledger">
             {data.items.map(({ risk, fix }) => (
@@ -55,6 +58,7 @@ function Steps({ heading, items, className }: { heading: string; items: string[]
 export function ProjectStory({ project }: { project: Project }) {
   const { slug, title, summary, context, tags, sections, disclaimer, github, facts = [], images = [] } = project
   const { countermeasures, steps, table } = project
+  const { lang, t, to, nextProject } = useI18n()
   const next = nextProject(project)
   const field = fieldOf(slug)
   // Solo UniMarket separa la copertina dalle altre schermate, che chiudono il racconto.
@@ -65,8 +69,8 @@ export function ProjectStory({ project }: { project: Project }) {
     <article>
       <header className={`${field} overflow-hidden pt-6 pb-section`}>
         <div className="wide flex flex-col gap-8">
-          <Link to="/progetti" className="text-link inline-flex min-h-target items-center self-start">
-            Tutti i progetti
+          <Link to={to('/progetti')} className="text-link inline-flex min-h-target items-center self-start">
+            {t.allProjects}
           </Link>
           <PageHeading className={titleSize(title)}>{title}</PageHeading>
           <div className="screen-head">
@@ -89,10 +93,10 @@ export function ProjectStory({ project }: { project: Project }) {
       </header>
 
       {disclaimer && (
-        <aside aria-label="Nota" className={`field ${field.includes('yellow') ? 'field-ink' : 'field-yellow'} py-8`}>
+        <aside aria-label={t.note} className={`field ${field.includes('yellow') ? 'field-ink' : 'field-yellow'} py-8`}>
           <div className="wide">
             <p className="statement">
-              <strong>Nota.</strong> {disclaimer}
+              <strong>{t.note}.</strong> {disclaimer}
             </p>
           </div>
         </aside>
@@ -116,7 +120,7 @@ export function ProjectStory({ project }: { project: Project }) {
               ))}
             </dl>
           )}
-          <TagList tags={tags} label="Tecnologie e temi" />
+          <TagList tags={tags} label={t.technologies} />
         </div>
       </div>
 
@@ -156,18 +160,20 @@ export function ProjectStory({ project }: { project: Project }) {
 
       {github && (
         <p className="wide py-8">
-          <ExternalLink href={github}>README del progetto su GitHub</ExternalLink>
+          <ExternalLink href={github} hrefLang={lang === 'it' ? undefined : 'it'}>
+            {t.readme}
+          </ExternalLink>
         </p>
       )}
 
-      <nav aria-label="Altri progetti" className={`${fieldOf(next.slug)} py-section`}>
+      <nav aria-label={t.otherProjects} className={`${fieldOf(next.slug)} py-section`}>
         <div className="wide flex flex-col items-start gap-6">
-          <Link to={`/progetti/${next.slug}`} className="flex flex-col gap-3">
-            <span className="label">Progetto successivo: </span>
+          <Link to={to(`/progetti/${next.slug}`)} className="flex flex-col gap-3">
+            <span className="label">{t.nextProject}</span>
             <span className="next-title">{next.title}</span>
           </Link>
-          <Link to="/progetti" className="text-link inline-flex min-h-target items-center">
-            Tutti i progetti
+          <Link to={to('/progetti')} className="text-link inline-flex min-h-target items-center">
+            {t.allProjects}
           </Link>
         </div>
       </nav>

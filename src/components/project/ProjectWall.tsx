@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import type { Project } from '../../content'
 import { fieldOf } from '../../content/themes'
+import { useI18n } from '../../i18n/useI18n'
 import { Shot } from '../Shot'
 
 /** Anteprima dentro un riquadro: le immagini del progetto, o la sua parola chiave. */
@@ -27,7 +28,8 @@ function Motif({ project }: { project: Project }) {
 
 /** Indice come parete di campi: larghezze e anteprime diverse, nessun riquadro uguale all'altro. */
 export function ProjectWall({ projects }: { projects: Project[] }) {
-  if (projects.length === 0) return <p className="page-frame">Nessun progetto da mostrare.</p>
+  const { t, to } = useI18n()
+  if (projects.length === 0) return <p className="page-frame">{t.noProjects}</p>
 
   return (
     <ul className="wall">
@@ -36,7 +38,7 @@ export function ProjectWall({ projects }: { projects: Project[] }) {
           <div className="flex flex-col gap-4">
             <h2 className={`tile-title ${project.title.length > 24 ? 'tile-title-long' : ''}`}>
               {/* Unico link del riquadro, esteso a tutta la superficie. */}
-              <Link to={`/progetti/${project.slug}`} className="after:absolute after:inset-0 after:z-10">
+              <Link to={to(`/progetti/${project.slug}`)} className="after:absolute after:inset-0 after:z-10">
                 {project.title}
               </Link>
             </h2>

@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
-import { site } from '../content'
+import { useI18n } from '../i18n/useI18n'
 
 export function useDocumentTitle(pageTitle?: string) {
+  const name = useI18n().site.hero.title
+
   useEffect(() => {
-    const name = site.hero.title
     document.title = pageTitle ? `${pageTitle} — ${name}` : name
-  }, [pageTitle])
+  }, [pageTitle, name])
 }

@@ -1,0 +1,121 @@
+{
+  "hero": {
+    "title": "Niccolò Rivera",
+    "subtitle": "Software development, artificial intelligence and interaction design. I live in Turin."
+  },
+  "about": {
+    "paragraphs": [
+      "I am Niccolò Rivera and I live in Turin. I hold a Bachelor's degree in Innovation, Communication and New Technologies from the University of Turin, and I am now studying for the Master's degree in Human-Centred Services for Digital Societies.",
+      "I am interested in artificial intelligence, interaction design, recommender systems, software development, data analysis and web security.",
+      "On this site I collect thesis, coursework and concept projects: web applications, work on language models, interaction design case studies and data analysis. For each one I state what was built."
+    ]
+  },
+  "education": [
+    {
+      "title": "Master's degree in Human-Centred Services for Digital Societies",
+      "place": "University of Turin",
+      "status": "In progress, since 2026"
+    },
+    {
+      "title": "Bachelor's degree in Innovation, Communication and New Technologies",
+      "place": "University of Turin",
+      "status": "Completed, academic year 2025/2026"
+    },
+    {
+      "title": "Scientific high school diploma",
+      "place": "Liceo Galileo Ferraris",
+      "status": "Completed"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Private tutor",
+      "period": "Since 2022",
+      "place": "Turin",
+      "description": "Private tutoring in maths and science."
+    },
+    {
+      "role": "Waiter",
+      "period": "Summers of 2020, 2021 and 2022",
+      "place": "Hotel & Bar La Pigna, Bardonecchia",
+      "description": "I worked as a waiter."
+    }
+  ],
+  "skills": [
+    {
+      "group": "Development",
+      "items": [
+        "Python",
+        "Java",
+        "PHP",
+        "SQL",
+        "MySQL",
+        "HTML/CSS"
+      ]
+    },
+    {
+      "group": "Front end in prototypes",
+      "items": [
+        "React",
+        "TypeScript",
+        "Tailwind",
+        "Vite"
+      ]
+    },
+    {
+      "group": "AI and data",
+      "items": [
+        "Recommendation system",
+        "RAG",
+        "Fine-tuning",
+        "Data warehouse",
+        "OLAP",
+        "Data mining",
+        "WEKA"
+      ]
+    },
+    {
+      "group": "UX and design",
+      "items": [
+        "UX/UI",
+        "Interaction design",
+        "User research",
+        "Adaptive UX",
+        "Figma"
+      ]
+    },
+    {
+      "group": "Tools",
+      "items": [
+        "GitHub",
+        "XAMPP",
+        "Excel",
+        "Streamlit",
+        "Ollama"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "name": "Italian",
+      "level": "Native"
+    },
+    {
+      "name": "English",
+      "level": "C1"
+    },
+    {
+      "name": "Spanish",
+      "level": "A2"
+    },
+    {
+      "name": "French",
+      "level": "A2"
+    }
+  ],
+  "contacts": {
+    "email": "riveraniccolo13@gmail.com",
+    "github": "https://github.com/niccolorivera",
+    "cv": "/cv/Niccolo-Rivera-CV-EN.pdf"
+  }
+}

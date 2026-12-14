@@ -1,17 +1,18 @@
 import { CvLink } from '../components/CvLink'
 import { PageHeading } from '../components/PageHeading'
-import { site } from '../content'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { useI18n } from '../i18n/useI18n'
 
 export function About() {
-  useDocumentTitle('Chi sono')
+  const { t, site } = useI18n()
+  useDocumentTitle(t.about)
   const [intro, ...paragraphs] = site.about.paragraphs
 
   return (
     <>
       <div className="field field-yellow pt-8 pb-section">
         <div className="wide flex flex-col gap-10">
-          <PageHeading className="mega">Chi sono</PageHeading>
+          <PageHeading className="mega">{t.about}</PageHeading>
           <p className="statement statement-large">{intro}</p>
           <p>
             <CvLink />
@@ -28,7 +29,7 @@ export function About() {
 
       <section aria-labelledby="formazione" className="wide py-section">
         <h2 id="formazione" className="section-title">
-          Formazione
+          {t.education}
         </h2>
         <ol>
           {site.education.map(({ title, place, status }) => (
@@ -46,7 +47,7 @@ export function About() {
       <section aria-labelledby="competenze" className="field field-cobalt py-section">
         <div className="wide">
           <h2 id="competenze" className="section-title">
-            Competenze
+            {t.skills}
           </h2>
           {site.skills.map(({ group, items }) => (
             <div key={group} className="story-row skill-row">
@@ -63,7 +64,7 @@ export function About() {
 
       <section aria-labelledby="esperienze" className="wide py-section">
         <h2 id="esperienze" className="section-title">
-          Esperienze
+          {t.experience}
         </h2>
         <ul className="grid gap-12 lg:grid-cols-[3fr_2fr]">
           {site.experience.map(({ role, period, place, description }) => (
@@ -81,7 +82,7 @@ export function About() {
       <section aria-labelledby="lingue" className="field field-orange py-section">
         <div className="wide">
           <h2 id="lingue" className="section-title">
-            Lingue
+            {t.spokenLanguages}
           </h2>
           <dl className="languages">
             {site.languages.map(({ name, level }) => (
