@@ -26,8 +26,7 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      # Ricaricando una pagina interna GitHub Pages serve 404.html: è la stessa app.
-      - run: cp dist/index.html dist/404.html
+      - run: node scripts/pagine.mjs
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
