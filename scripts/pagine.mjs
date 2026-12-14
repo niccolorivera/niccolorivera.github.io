@@ -86,4 +86,17 @@ copyFileSync('dist/en.html', 'dist/en/index.html')
 // 404.html copre tutto il resto (anche /en/*): la app mostra la sua pagina di errore, senza anteprima.
 // Senza JavaScript non si sa quale lingua serva: il messaggio è in entrambe.
 writeFileSync('dist/404.html', template.replace(noscript, () => `${noscript}\n        ${noscriptEn.replace('<p>', '<p lang="en">')}`))
-console.log(`${count} pagine + 404`)
+// Mappa per i motori di ricerca: ogni rotta nelle due lingue, con il rimando reciproco.
+const entries = pagesOf('it').flatMap(({ route }) =>
+  Object.keys(LANGS).map((lang) => {
+    const links = Object.keys(LANGS)
+      .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${escape(address(l, route))}" />`)
+      .join('\n')
+    return `  <url>\n    <loc>${escape(address(lang, route))}</loc>\n${links}\n  </url>`
+  }),
+)
+writeFileSync(
+  'dist/sitemap.xml',
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`,
+)
+console.log(`${count} pagine + 404, sitemap con ${entries.length} indirizzi`)
