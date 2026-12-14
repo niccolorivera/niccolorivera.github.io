@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { createMemoryRouter } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
-import { imageSize, projects } from './content'
+import { imageSize, projects, site } from './content'
 import { routes } from './routes'
 
 beforeAll(() => {
@@ -201,4 +201,9 @@ describe('contenuti', () => {
     expect(new Set(projects.map((p) => p.slug)).size).toBe(projects.length)
     for (const p of projects) expect(p.summary.length, p.slug).toBeLessThanOrEqual(140)
   })
+})
+
+it('il link al CV punta a un PDF che esiste in public', () => {
+  expect(site.contacts.cv).toMatch(/^\/cv\/[\w-]+\.pdf$/)
+  expect(existsSync(`public${site.contacts.cv}`)).toBe(true)
 })

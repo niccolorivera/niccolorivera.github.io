@@ -1,3 +1,4 @@
+import { CvLink } from '../components/CvLink'
 import { PageHeading } from '../components/PageHeading'
 import { site } from '../content'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
@@ -12,6 +13,9 @@ export function About() {
         <div className="wide flex flex-col gap-10">
           <PageHeading className="mega">Chi sono</PageHeading>
           <p className="statement statement-large">{intro}</p>
+          <p>
+            <CvLink />
+          </p>
           <div className="grid gap-6 lg:grid-cols-2 lg:gap-16">
             {paragraphs.map((paragraph) => (
               <p key={paragraph} className="max-w-measure text-lg">

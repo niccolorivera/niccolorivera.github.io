@@ -1,5 +1,6 @@
 import { site } from '../content'
 import { CONTACTS_ID } from './contacts'
+import { CvLink } from './CvLink'
 import { ExternalLink } from './ExternalLink'
 
 export function Footer() {
@@ -14,6 +15,7 @@ export function Footer() {
           {email}
         </a>
         <ExternalLink href={github}>GitHub: {githubUser}</ExternalLink>
+        <CvLink />
         <p className="label mt-12">{site.hero.title}, Torino</p>
       </div>
     </footer>
