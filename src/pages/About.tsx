@@ -66,10 +66,12 @@ export function About() {
           Esperienze
         </h2>
         <ul className="grid gap-12 lg:grid-cols-[3fr_2fr]">
-          {site.experience.map(({ role, place, description }) => (
+          {site.experience.map(({ role, period, place, description }) => (
             <li key={role} className="flex flex-col gap-2 border-t border-border pt-4">
               <h3 className="study-title">{role}</h3>
-              <p className="label">{place}</p>
+              <p className="label">
+                {period}, {place}
+              </p>
               <p className="text-lg">{description}</p>
             </li>
           ))}
