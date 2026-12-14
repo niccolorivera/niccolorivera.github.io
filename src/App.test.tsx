@@ -44,7 +44,7 @@ describe('navigazione', () => {
   it('al cambio pagina sposta il focus sull’h1 e aggiorna il titolo', async () => {
     renderAt('/')
     expect(document.activeElement).toBe(document.body)
-    await userEvent.click(screen.getByRole('link', { name: 'UniMarket' }))
+    await userEvent.click(screen.getByRole('link', { name: 'Apri UniMarket' }))
     expect(document.activeElement).toBe(heading())
     expect(document.title).toBe('UniMarket — Niccolò Rivera')
     expect(screen.getByRole('link', { name: 'Progetti' }).getAttribute('aria-current')).toBe('page')
@@ -63,62 +63,12 @@ describe('navigazione', () => {
 })
 
 describe('home', () => {
-  const bar = () => screen.getByRole('button', { name: 'Sposta la finestra UniMarket' })
-  const windowOf = () => bar().closest('li')!
-
-  it('ha una schermata per progetto in evidenza, anche senza usare le finestre', () => {
+  it('ha una schermata per progetto in evidenza, oltre alla ruota', () => {
     renderAt('/')
     for (const p of projects.filter((p) => p.featured)) {
       expect(screen.getByRole('heading', { level: 2, name: p.title })).toBeTruthy()
-      expect(screen.getByRole('link', { name: p.title })).toBeTruthy()
+      expect(screen.getByRole('link', { name: new RegExp(`^Leggi il progetto\\s*${p.title}$`) })).toBeTruthy()
     }
-  })
-
-  it('le finestre si spostano con le frecce e tornano con Esc', async () => {
-    renderAt('/')
-    bar().focus()
-    await userEvent.keyboard('{ArrowRight}{Shift>}{ArrowDown}{/Shift}')
-    expect(windowOf().style.translate).toBe('24px 96px')
-    await userEvent.keyboard('{Escape}')
-    expect(windowOf().style.translate).toBe('0px')
-  })
-
-  it('il trascinamento sposta la finestra senza aprire il progetto', () => {
-    renderAt('/')
-    const link = screen.getByRole('link', { name: 'Apri UniMarket' })
-    // jsdom non conosce le coordinate dei PointerEvent: si usano MouseEvent con lo stesso nome.
-    const fire = (type: string, x: number) =>
-      fireEvent(link, Object.assign(new MouseEvent(type, { bubbles: true, clientX: x, button: 0 }), { pointerId: 1, pointerType: 'mouse' }))
-    fire('pointerdown', 0)
-    fire('pointermove', 40)
-    fire('pointerup', 40)
-    fireEvent.click(link, { detail: 1 })
-    expect(windowOf().style.translate).toBe('40px')
-    expect(document.title).toBe('Niccolò Rivera')
-  })
-
-  it('se cambia solo l’altezza, la finestra spostata rientra nella scrivania', async () => {
-    renderAt('/')
-    bar().focus()
-    await userEvent.keyboard('{Shift>}{ArrowDown}{ArrowDown}{/Shift}')
-    expect(windowOf().style.translate).toBe('0px 192px')
-    // jsdom non impagina: scrivania alta 500, finestra che sborda di 130px.
-    const rect = (bottom: number) => ({ left: 0, right: 100, top: 0, bottom, width: 100 }) as DOMRect
-    const spy = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
-      return this.classList.contains('desk') ? rect(500) : { ...rect(630), top: 400 }
-    })
-    fireEvent(window, new Event('resize'))
-    spy.mockRestore()
-    expect(windowOf().style.translate).toBe('0px 62px')
-  })
-
-  it('"Metti in fila" riordina le finestre senza trascinare', async () => {
-    renderAt('/')
-    bar().focus()
-    await userEvent.keyboard('{ArrowLeft}')
-    await userEvent.click(screen.getByRole('button', { name: 'Metti in fila' }))
-    expect(windowOf().style.translate).toBe('0px')
-    expect(screen.getByRole('button', { name: 'Sparpaglia le finestre' })).toBeTruthy()
   })
 })
 
@@ -192,6 +142,7 @@ describe('case study', () => {
 
 describe('contenuti', () => {
   it('ogni immagine esiste e le dimensioni dichiarate sono quelle del file', () => {
+    for (const src of projects.flatMap((p) => p.previews ?? [])) expect(existsSync(`public${src}`), src).toBe(true)
     for (const { src } of projects.flatMap((p) => p.images ?? [])) {
       expect(existsSync(`public${src}`), src).toBe(true)
       const png = readFileSync(`public${src}`)

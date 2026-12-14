@@ -4,6 +4,8 @@
 /* Senza layer: i token prevalgono sempre sul tema di Tailwind. */
 @import './tokens.css';
 @import './showcase.css';
+@import './wheel-window.css';
+@import './wheel.css';
 
 @theme inline reference {
   --color-*: initial;

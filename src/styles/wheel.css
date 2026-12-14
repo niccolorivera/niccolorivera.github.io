@@ -1,0 +1,165 @@
+/* Ruota ad arco: finestre su un grande cerchio con il centro sotto lo schermo.
+   Si animano solo transform e opacity. */
+
+.wheel-stage {
+  position: relative;
+  flex: 1 1 20rem;
+  height: 0;
+  min-height: 19rem;
+  overflow: clip;
+  container-type: size;
+  /* La ruota prosegue sotto: sfuma invece di finire con un taglio netto sopra i comandi. */
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 4rem), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 4rem), transparent);
+  cursor: grab;
+  /* Lo scorrimento verticale e lo zoom restano del browser. */
+  touch-action: pan-y pinch-zoom;
+}
+
+.wheel-stage[data-dragging] {
+  cursor: grabbing;
+}
+
+.wheel-track,
+.wheel-crown {
+  /* Finestra scelta, raggio del cerchio e margine in cima. */
+  /* Il divisore tiene intere le due finestre di lato dentro l'area. */
+  --w: min(70cqw, (100cqh - var(--space-6) - var(--space-4)) / 1.04, 38rem);
+  --h: calc(var(--w) * 0.625 + var(--size-target));
+  --radius: calc(var(--w) * 1.1);
+  --top: var(--space-6);
+}
+
+.wheel-track {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wheel-item {
+  position: absolute;
+  top: var(--top);
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  height: var(--h);
+  opacity: 0.55;
+  pointer-events: auto;
+  transform: translateY(var(--radius)) rotate(calc((var(--i) - var(--pos)) * var(--step)))
+    translateY(calc(-1 * var(--radius))) scale(var(--scale, 0.6));
+  transition:
+    transform var(--duration-wheel) var(--ease-out),
+    opacity var(--duration-wheel) var(--ease-out);
+}
+
+.wheel-item[data-distance='0'] {
+  --scale: 1;
+  z-index: 2;
+  opacity: 1;
+}
+
+.wheel-item[data-distance='1'] {
+  z-index: 1;
+  opacity: 0.85;
+}
+
+/* In fondo alla ruota, capovolta: non si vede. */
+.wheel-item[data-distance='4'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wheel-crown {
+  --r: calc(var(--radius) - var(--h) / 2 - var(--space-4));
+
+  position: absolute;
+  top: calc(var(--top) + var(--h) / 2 + var(--radius) - var(--r));
+  left: calc(50% - var(--r));
+  width: calc(2 * var(--r));
+  height: calc(2 * var(--r));
+  color: var(--field-yellow);
+  pointer-events: none;
+  transform: rotate(calc(var(--pos) * var(--step) * -1));
+  transition: transform var(--duration-wheel) var(--ease-out);
+}
+
+.wheel-stage[data-dragging] :is(.wheel-item, .wheel-crown) {
+  transition: none;
+}
+
+/* Telefono: la testata occupa due righe, quindi niente altezza minima a tutto schermo;
+   l'area è alta quanto serve e comandi e istruzioni restano nella prima schermata. */
+@media (max-width: 47.99rem) {
+  .hero {
+    min-height: 0;
+  }
+
+  .hero-intro {
+    padding-top: var(--space-4);
+  }
+
+  .wheel-help {
+    padding-bottom: var(--space-2);
+  }
+
+  .wheel-stage {
+    flex: none;
+    height: calc(73vw + var(--space-8));
+    min-height: 0;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 2rem), transparent);
+  }
+}
+
+/* Telefono in orizzontale: finestra più bassa e comandi su una riga, sopra la piega. */
+@media (orientation: landscape) and (max-height: 32rem) {
+  .hero {
+    min-height: 0;
+  }
+
+  /* Nome e sottotitolo affiancati, su poche righe. */
+  .hero-intro {
+    flex-wrap: nowrap;
+    padding-top: var(--space-4);
+  }
+
+  .hero-name {
+    flex: none;
+    font-size: var(--text-xl);
+  }
+
+  .hero-subtitle {
+    font-size: var(--text-sm);
+  }
+
+  .wheel-stage {
+    flex: none;
+    height: calc(100svh - 12.5rem);
+    min-height: 11rem;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 1rem), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 1rem), transparent);
+  }
+
+  .wheel-track,
+  .wheel-crown {
+    --w: min(40cqw, (100cqh - var(--size-target) - var(--space-6)) * 1.6);
+    --top: var(--space-2);
+  }
+
+  .wheel-controls {
+    flex-direction: row;
+    padding-bottom: var(--space-2);
+  }
+
+  /* Larghezza riservata, così i pulsanti restano fermi anche su una riga sola. */
+  .wheel-controls .wheel-now {
+    width: 18rem;
+    height: calc(var(--leading-snug) * 2em);
+    padding-inline: 0;
+    font-size: var(--text-sm);
+    text-align: left;
+  }
+
+  .wheel-help {
+    display: none;
+  }
+}

@@ -1,4 +1,4 @@
-/* Linguaggio di home e scheda UniMarket: campi pieni, titoli enormi, finestre trascinabili. */
+/* Linguaggio di home e scheda UniMarket: campi pieni, titoli enormi, finestre. */
 
 /* Un campo ridefinisce i colori semantici: testo, link, etichette e focus seguono da soli. */
 .field {
@@ -91,7 +91,7 @@
   height: auto;
 }
 
-/* ---------- Home: scrivania con il nome e le finestre ---------- */
+/* ---------- Home: nome e ruota dei progetti (wheel.css) ---------- */
 
 .hero {
   display: flex;
@@ -99,189 +99,43 @@
   flex-direction: column;
 }
 
-.desk {
-  position: relative;
+.hero-intro {
   display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 34rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-12);
+  padding-top: var(--space-6); /* spazio per l'accento della Ò */
 }
 
 .hero-name {
   font-size: var(--text-hero);
   line-height: var(--leading-mega);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
   overflow-wrap: normal;
-  padding-top: var(--space-8); /* spazio per l'accento della Ò */
 }
 
+/* Telefono: nome su due righe. Più largo: su una, con il sottotitolo accanto. */
 .hero-name span {
   display: block;
 }
 
-/* Telefono: le finestre stanno in un piano sotto il nome. */
-.desk-windows {
-  position: relative;
-  height: 25rem;
-  margin-top: var(--space-4);
-}
-
-.desk-window {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: var(--w);
-  rotate: var(--tilt);
-  overflow: hidden;
-  border-radius: var(--radius-md);
-  background: var(--field-white);
-  color: var(--field-ink);
-  box-shadow: var(--shadow-rest);
-  cursor: grab;
-  user-select: none;
-  transition: box-shadow var(--duration-base) var(--ease-out), scale var(--duration-base) var(--ease-out);
-  animation: window-in var(--duration-move) var(--ease-out) backwards;
-  /* Con movimento ridotto la durata è 0 e anche il ritardo si azzera. */
-  animation-delay: min(var(--delay), var(--duration-move));
-  container-type: inline-size;
-}
-
-.desk-window[data-slot='1'] { --x: 0%; --y: 2%; --w: 60%; --tilt: -3deg; }
-.desk-window[data-slot='2'] { --x: 50%; --y: 53%; --w: 50%; --tilt: 4deg; }
-.desk-window[data-slot='3'] { --x: 61%; --y: 1%; --w: 38%; --tilt: 3deg; }
-.desk-window[data-slot='4'] { --x: 1%; --y: 60%; --w: 47%; --tilt: -2deg; }
-
-.desk-window[data-dragging] {
-  box-shadow: var(--shadow-lift);
-  cursor: grabbing;
-  scale: 1.025;
-}
-
-.window-bar {
-  display: flex;
-  width: 100%;
-  min-height: var(--size-target);
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding-inline: var(--space-3);
-  background: var(--field-ink);
-  color: var(--field-white);
-  cursor: inherit;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-stretch: 87.5%;
-  line-height: var(--leading-snug);
-  text-align: left;
-  touch-action: none;
-}
-
-.window-bar:focus-visible {
-  outline-color: var(--field-yellow);
-  outline-offset: calc(-1 * var(--focus-width) - 2px);
-}
-
-/* Il titolo va a capo tra le parole invece di essere troncato. */
-.window-bar span {
-  overflow-wrap: normal;
-}
-
-.window-bar svg {
-  flex: none;
-}
-
-/* Finestra stretta: l'icona lascia il posto al titolo. */
-@container (max-width: 10rem) {
-  .window-bar {
-    padding-inline: var(--space-2);
-  }
-
-  .window-bar svg {
-    display: none;
+@media (min-width: 40rem) {
+  .hero-name span {
+    display: inline;
   }
 }
 
-.window-body {
-  display: block;
-  cursor: inherit;
-}
-
-.window-body:focus-visible {
-  outline-color: var(--field-cobalt);
-  outline-offset: calc(-1 * var(--focus-width));
-}
-
-.window-body img {
-  display: block;
-  width: 100%;
-  aspect-ratio: var(--crop);
-  object-fit: cover;
-  object-position: top;
-  pointer-events: none;
-}
-
-.window-formula {
-  display: flex;
-  aspect-ratio: 16 / 10;
-  align-items: center;
-  padding: var(--space-3);
-  background: var(--field-yellow);
-  font-size: clamp(0.875rem, 1.6vw, 1.5rem);
-  font-stretch: var(--stretch-display);
-  font-weight: var(--weight-black);
+.hero-subtitle {
+  max-width: 42ch;
+  font-size: var(--text-base);
   line-height: var(--leading-snug);
 }
 
-/* "Metti in fila": le finestre si allineano senza trascinare. */
-.desk[data-tidy] .desk-windows {
-  display: flex;
-  height: auto;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding-bottom: var(--space-4);
-}
-
-.desk[data-tidy] .desk-window {
-  position: relative;
-  inset: auto;
-  width: calc(50% - var(--space-3));
-  rotate: 0deg;
-}
-
-/* Schermo largo: l'area occupa lo spazio che resta sotto il nome, quindi in partenza
-   nessuna finestra può coprirlo. La larghezza si adatta anche all'altezza disponibile. */
 @media (min-width: 64rem) {
-  .desk-windows {
-    /* Base esplicita e altezza 0: con il solo flex: 1 le unità cqh valgono 0 in Chrome. */
-    flex: 1 1 15rem;
-    height: 0;
-    min-height: 15rem;
-    margin-block: var(--space-6) var(--space-3);
-    container-type: size;
-  }
-
-  .desk-window,
-  .desk[data-tidy] .desk-window {
-    width: min(var(--w), calc((var(--fit) * 1cqh - var(--size-target)) * var(--ratio)));
-  }
-
-  .desk-window[data-slot='1'] { --x: 0%; --y: 3%; --w: 35%; --fit: 96; }
-  .desk-window[data-slot='2'] { --x: 37%; --y: 8%; --w: 27%; --fit: 90; }
-  .desk-window[data-slot='3'] { --x: 86%; --y: 2%; --w: 14%; --fit: 96; }
-  .desk-window[data-slot='4'] { --x: 64.5%; --y: 14%; --w: 20%; --fit: 82; }
-
-  .desk[data-tidy] .desk-windows {
-    height: 0;
-    flex-wrap: nowrap;
-    align-items: flex-end;
-    padding-bottom: 0;
-  }
-
-  .desk[data-tidy] .desk-window[data-slot] {
-    --fit: 92;
+  .hero-subtitle {
+    font-size: var(--text-lg);
   }
 }
 
@@ -309,17 +163,6 @@
 
   .big-link:hover {
     text-decoration-thickness: 0.2em;
-  }
-
-  .desk-window:hover {
-    box-shadow: var(--shadow-lift);
-  }
-}
-
-@keyframes window-in {
-  from {
-    opacity: 0;
-    scale: 0.94;
   }
 }
 

@@ -368,6 +368,11 @@
         "alt": "Red wine is poured from the lipstick case into a glass"
       }
     ],
+    "previews": [
+      "/img/campagna-beauty/1-anteprima.jpg",
+      "/img/campagna-beauty/2-anteprima.jpg",
+      "/img/campagna-beauty/3-anteprima.jpg"
+    ],
     "github": "https://github.com/niccolorivera/ai-beauty-brand-campaign",
     "disclaimer": "The brand is invented. The profile is a simulation inspired by a social network: it is not a real account and is not affiliated with any platform."
   },

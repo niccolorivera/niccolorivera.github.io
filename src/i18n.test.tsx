@@ -44,7 +44,7 @@ PDF, TXT, Markdown|PHP|PHP, MySQL|Persona|Personas|Python|RAG|React|Recommendati
 Smart Document AI|Stored XSS|Streamlit|Tailwind|Timeline|TypeScript|UX/UI|UniMarket|User research|Vite|WEKA|XAMPP`
   .split('|')
   .map((term) => term.trim())
-const NOT_TEXT = /\.(slug|src|github|email|cv|formula)$/
+const NOT_TEXT = /\.(slug|src|github|email|cv|formula)$|\.previews\.\d+$/
 
 describe('le due lingue hanno le stesse chiavi', () => {
   it.each([

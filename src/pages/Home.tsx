@@ -1,17 +1,16 @@
 import { Link } from 'react-router'
-import { Desk } from '../components/home/Desk'
+import { HomeHero } from '../components/home/HomeHero'
 import { ProjectScreen } from '../components/home/ProjectScreen'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useI18n } from '../i18n/useI18n'
 
 export function Home() {
-  const { t, featuredProjects, to } = useI18n()
+  const { t, projects, featuredProjects, to } = useI18n()
   useDocumentTitle()
 
   return (
     <>
-      <Desk projects={featuredProjects} />
-      {featuredProjects.length === 0 && <p className="page-frame">{t.noProjects}</p>}
+      <HomeHero projects={projects} />
       {featuredProjects.map((project) => (
         <ProjectScreen key={project.slug} project={project} />
       ))}

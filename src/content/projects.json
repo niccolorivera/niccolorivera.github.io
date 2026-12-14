@@ -368,6 +368,11 @@
         "alt": "Dalla custodia del rossetto viene versato vino rosso in un calice"
       }
     ],
+    "previews": [
+      "/img/campagna-beauty/1-anteprima.jpg",
+      "/img/campagna-beauty/2-anteprima.jpg",
+      "/img/campagna-beauty/3-anteprima.jpg"
+    ],
     "github": "https://github.com/niccolorivera/ai-beauty-brand-campaign",
     "disclaimer": "Il brand è inventato. Il profilo è una simulazione ispirata a un social network: non è un account reale e non è affiliato ad alcuna piattaforma."
   },

@@ -25,6 +25,8 @@ export interface Project {
   sections: { heading: string; body: string }[]
   facts?: { label: string; value: string }[]
   images?: ProjectImage[]
+  /** Copie ridotte per le anteprime della home, quando gli originali pesano troppo. */
+  previews?: string[]
   /** Coppie problema/soluzione: se presenti, la scheda usa il racconto editoriale. */
   countermeasures?: { heading: string; intro: string; items: { risk: string; fix: string }[] }
   formula?: string

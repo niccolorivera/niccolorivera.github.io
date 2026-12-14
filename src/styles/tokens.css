@@ -44,7 +44,7 @@
   --text-2xl: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);  /* h1 */
   /* Titoli enormi: seguono la larghezza, così riempiono lo schermo senza traboccare */
   --text-mega: clamp(2.75rem, min(13vw, 14svh), 7rem);          /* titolo di una schermata progetto */
-  --text-hero: clamp(3rem, min(15.4vw, 16svh), 9rem); /* nome in home */
+  --text-hero: clamp(2.25rem, min(11vw, 7svh), 4.5rem); /* nome in home: piccolo, le anteprime contano di più */
   --text-mail: clamp(1.125rem, 5.4vw, 3rem);         /* email nei contatti */
 
   --leading-mega: 0.86;
@@ -97,7 +97,7 @@
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --duration-enter: 360ms;
-  --duration-move: 520ms;           /* finestre che cambiano posto */
+  --duration-wheel: 700ms;          /* un passo della ruota dei progetti */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --motion-enter: 8px;
 }
@@ -123,7 +123,7 @@
     --duration-fast: 0ms;
     --duration-base: 0ms;
     --duration-enter: 0ms;
-    --duration-move: 0ms;
+    --duration-wheel: 0ms;
     --motion-enter: 0px;
   }
 }
