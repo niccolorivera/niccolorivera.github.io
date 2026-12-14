@@ -53,7 +53,7 @@
 
 .mega-longer {
   /* Il minimo scende sotto 2.25rem solo a 320px, dove "concessionario" non ci starebbe. */
-  font-size: clamp(min(2.25rem, 10vw), 7.4vw, 7.5rem);
+  font-size: clamp(min(2.25rem, 10vw), 7.4vw, 5rem);
 }
 
 .lead {
@@ -268,10 +268,10 @@
     width: min(var(--w), calc((var(--fit) * 1cqh - var(--size-target)) * var(--ratio)));
   }
 
-  .desk-window[data-slot='1'] { --x: 2%; --y: 6%; --w: 30%; --fit: 92; }
-  .desk-window[data-slot='2'] { --x: 36%; --y: 16%; --w: 24%; --fit: 82; }
-  .desk-window[data-slot='3'] { --x: 85%; --y: 4%; --w: 13%; --fit: 92; }
-  .desk-window[data-slot='4'] { --x: 63%; --y: 20%; --w: 20%; --fit: 74; }
+  .desk-window[data-slot='1'] { --x: 0%; --y: 3%; --w: 35%; --fit: 96; }
+  .desk-window[data-slot='2'] { --x: 37%; --y: 8%; --w: 27%; --fit: 90; }
+  .desk-window[data-slot='3'] { --x: 86%; --y: 2%; --w: 14%; --fit: 96; }
+  .desk-window[data-slot='4'] { --x: 64.5%; --y: 14%; --w: 20%; --fit: 82; }
 
   .desk[data-tidy] .desk-windows {
     height: 0;
@@ -418,17 +418,34 @@
   border-radius: 1.25rem;
 }
 
-/* Schermo largo: le sette schermate stanno tutte in vista, senza scorrimento. */
+/* Schermo largo: nella scheda le schermate vanno a capo e restano leggibili;
+   in home restano su una riga che si scorre. */
 @media (min-width: 64rem) {
+  .phones {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: var(--space-8);
+    margin-bottom: 0;
+  }
+
   .phones > li {
-    flex: 1 1 0;
-    min-width: 0;
+    flex: 0 0 18rem;
+  }
+
+  .screen .phones {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    margin-bottom: calc(-1 * var(--space-12));
+  }
+
+  .screen .phones > li {
+    flex-basis: 15rem;
   }
 }
 
 .formula {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 11.5vw, 12rem);
+  font-size: clamp(2.25rem, 11.5vw, 6.5rem);
   font-stretch: 75%;
   font-weight: var(--weight-black);
   line-height: 1;
@@ -525,7 +542,7 @@
 }
 
 .data-table td {
-  font-size: clamp(1.5rem, 6vw, 5rem);
+  font-size: clamp(1.5rem, 6vw, 3rem);
   font-stretch: 100%;
   font-variant-numeric: tabular-nums;
   font-weight: var(--weight-black);
@@ -552,7 +569,7 @@
 }
 
 .words {
-  font-size: clamp(2rem, 8.4vw, 9rem);
+  font-size: clamp(2rem, 8.4vw, 5rem);
   font-stretch: 75%;
   font-weight: var(--weight-black);
   line-height: 1;
@@ -568,7 +585,7 @@
 }
 
 .tree-root {
-  font-size: clamp(6rem, 30vw, 24rem);
+  font-size: clamp(6rem, 30vw, 13rem);
   font-stretch: 125%;
   font-weight: var(--weight-black);
   line-height: 0.82;
@@ -650,13 +667,13 @@
 }
 
 .tile-title {
-  font-size: clamp(2.25rem, 5.6vw, 6rem);
+  font-size: clamp(2.25rem, 5.6vw, 4.25rem);
   line-height: var(--leading-mega);
   overflow-wrap: normal;
 }
 
 .tile-title-long {
-  font-size: clamp(2rem, 3.6vw, 3.75rem);
+  font-size: clamp(2rem, 3.6vw, 3rem);
   line-height: var(--leading-tight);
 }
 
@@ -673,7 +690,7 @@
 
 .tile-word {
   overflow-wrap: normal;
-  font-size: clamp(5rem, 11vw, 11rem);
+  font-size: clamp(5rem, 11vw, 7rem);
   font-stretch: 75%;
   font-weight: var(--weight-black);
   line-height: 0.8;
@@ -681,7 +698,7 @@
 }
 
 .tile-formula {
-  font-size: clamp(1.75rem, 5vw, 5.5rem);
+  font-size: clamp(1.75rem, 5vw, 3.5rem);
   font-stretch: 75%;
   font-weight: var(--weight-black);
   line-height: var(--leading-tight);
@@ -704,7 +721,7 @@
   .tile[data-project='smart-document-ai'] { grid-column: span 7; }
   .tile[data-project='sidequest'] { grid-column: span 5; }
   .tile[data-project='agenda-smart'] { grid-column: 1 / -1; }
-  .tile[data-project='agenda-smart'] .tile-formula { font-size: 6.4vw; }
+  .tile[data-project='agenda-smart'] .tile-formula { font-size: min(4.6vw, 4.5rem); }
   .tile[data-project='campagna-beauty'] { grid-column: span 7; }
   .tile[data-project='bi-automotive'] { grid-column: span 5; }
   .tile[data-project='webapp-php'] { grid-column: span 5; }
@@ -714,7 +731,7 @@
 /* ---------- Chi sono e 404 ---------- */
 
 .statement-large {
-  font-size: clamp(1.5rem, 3.4vw, 3.25rem);
+  font-size: clamp(1.5rem, 3.4vw, 2.25rem);
   line-height: 1.2;
   max-width: 30ch;
 }
@@ -754,14 +771,14 @@
 }
 
 .languages dd {
-  font-size: clamp(2.5rem, 7vw, 7rem);
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
   font-stretch: 100%;
   font-weight: var(--weight-black);
   line-height: 1;
 }
 
 .lost-code {
-  font-size: clamp(8rem, 40vw, 36rem);
+  font-size: clamp(8rem, 40vw, 20rem);
   font-stretch: 100%;
   font-weight: var(--weight-black);
   line-height: 0.8;
