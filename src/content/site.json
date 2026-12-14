@@ -1,0 +1,73 @@
+{
+  "hero": {
+    "title": "Niccolò Rivera",
+    "subtitle": "Sviluppo software, intelligenza artificiale e interaction design. Vivo a Torino."
+  },
+  "about": {
+    "paragraphs": [
+      "Sono Niccolò Rivera e vivo a Torino. Ho conseguito la laurea triennale in Innovazione, Comunicazione e Nuove Tecnologie all'Università di Torino e ora studio per la laurea magistrale in Servizi Human Centered per Società Digitali.",
+      "Mi interessano l'intelligenza artificiale, l'interaction design, i sistemi di raccomandazione, lo sviluppo software, l'analisi dei dati e la sicurezza web.",
+      "In questo sito raccolgo progetti di tesi, di studio e concept: applicazioni web, lavori su modelli linguistici, casi di progettazione dell'interazione e analisi di dati. Per ognuno indico che cosa è stato realizzato."
+    ]
+  },
+  "education": [
+    {
+      "title": "Laurea magistrale in Servizi Human Centered per Società Digitali",
+      "status": "In corso"
+    },
+    {
+      "title": "Laurea triennale in Innovazione, Comunicazione e Nuove Tecnologie",
+      "place": "Università di Torino",
+      "status": "Conseguita, A.A. 2025/2026"
+    },
+    {
+      "title": "Diploma scientifico",
+      "place": "Liceo Galileo Ferraris",
+      "status": "Conseguito"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Insegnante privato di ripetizioni",
+      "place": "Torino",
+      "description": "Ripetizioni private di matematica e scienze."
+    },
+    {
+      "role": "Cameriere",
+      "place": "Hotel & Bar La Pigna, Bardonecchia",
+      "description": "Ho lavorato come cameriere."
+    }
+  ],
+  "skills": [
+    {
+      "group": "Sviluppo",
+      "items": ["Python", "Java", "PHP", "SQL", "MySQL", "HTML/CSS"]
+    },
+    {
+      "group": "Frontend nei prototipi",
+      "items": ["React", "TypeScript", "Tailwind", "Vite"]
+    },
+    {
+      "group": "AI e dati",
+      "items": ["Recommendation system", "RAG", "Fine-tuning", "Data warehouse", "OLAP", "Data mining", "WEKA"]
+    },
+    {
+      "group": "UX e design",
+      "items": ["UX/UI", "Interaction design", "User research", "Adaptive UX", "Figma"]
+    },
+    {
+      "group": "Strumenti",
+      "items": ["GitHub", "XAMPP", "Excel", "Streamlit", "Ollama"]
+    }
+  ],
+  "languages": [
+    { "name": "Italiano", "level": "Madrelingua" },
+    { "name": "Inglese", "level": "C1" },
+    { "name": "Spagnolo", "level": "A2" },
+    { "name": "Francese", "level": "A2" }
+  ],
+  "contacts": {
+    "email": "riveraniccolo13@gmail.com",
+    "github": "https://github.com/niccolorivera"
+  }
+}

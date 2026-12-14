@@ -1,0 +1,128 @@
+/* Token del portfolio. Unica fonte di colori, tipografia, spazi, raggi, ombre e motion. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Colore - tema chiaro */
+  --color-bg: #f4f4f2;
+  --color-text: #141218;
+  --color-text-muted: #4b4854;
+  --color-accent: #2a2fd4;
+  --color-accent-hover: #1c20a0;
+  --color-on-accent: #ffffff;
+  --color-marker: #ffd426;       /* solo come sfondo, mai come testo */
+  --color-on-marker: #141218;
+  --color-border: #cbcbc6;       /* decorativo */
+  --color-border-strong: #6c6a74; /* bordi di controlli interattivi */
+  --color-focus: #2a2fd4;
+  --color-media-bg: #ffffff;     /* dietro grafici con fondo bianco, in entrambi i temi */
+
+  /* Campi pieni delle schermate progetto: uguali in chiaro e scuro */
+  --field-ink: #141218;
+  --field-white: #ffffff;
+  --field-cobalt: #2a2fd4;
+  --field-green: #0c5a48;
+  --field-orange: #ff7a33;
+  --field-yellow: #ffd426;
+  --field-bordeaux: #5c1027;
+  --field-sky: #a8d8ff;
+  --field-lilac: #cbb8ff;
+  --field-lime: #c8f25a;
+
+  /* Famiglie: Archivo e Martian Mono (OFL, via @fontsource-variable) */
+  --font-display: "Archivo Variable", system-ui, sans-serif;
+  --font-body: "Archivo Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Martian Mono Variable", ui-monospace, Menlo, monospace;
+
+  /* Scala tipografica */
+  --text-xs: 0.75rem;                                /* etichette mono */
+  --text-sm: 0.9375rem;                              /* didascalie, meta, nav */
+  --text-base: 1.0625rem;                            /* corpo */
+  --text-lg: 1.25rem;                                /* sommario, h3 */
+  --text-xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);      /* h2 */
+  --text-2xl: clamp(2rem, 1.5rem + 2.4vw, 3.25rem);  /* h1 */
+  /* Titoli enormi: seguono la larghezza, così riempiono lo schermo senza traboccare */
+  --text-mega: clamp(2.75rem, 13vw, 13rem);          /* titolo di una schermata progetto */
+  --text-hero: clamp(3rem, min(15.4vw, 22svh), 15rem); /* nome in home */
+  --text-mail: clamp(1.125rem, 5.4vw, 5rem);         /* email nei contatti */
+
+  --leading-mega: 0.86;
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-body: 1.65;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  --weight-black: 850;
+  --stretch-display: 118%;
+
+  --tracking-display: -0.02em;
+  --tracking-label: 0.02em;
+
+  /* Spazi: base 4px, il numero è il moltiplicatore (come Tailwind) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-section: clamp(3rem, 2rem + 5vw, 6rem);
+  --space-gutter: clamp(1rem, 0.25rem + 3vw, 2.5rem);
+
+  /* Misure */
+  --size-container: 72rem;
+  --size-measure: 68ch;
+  --size-header: 4rem;
+  --size-target: 2.75rem;
+
+  /* Forme */
+  --radius-sm: 2px;    /* tag, marcatore, focus */
+  --radius-md: 6px;    /* bottoni, card, immagini */
+
+  --border-width: 1px;
+  --border-width-strong: 2px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+
+  /* Ombre: morbide, solo su oggetti sollevati (finestre e schermate) */
+  --shadow-rest: 0 0.5rem 1.5rem -0.75rem rgb(0 0 0 / 0.35);
+  --shadow-lift: 0 1.75rem 3rem -1rem rgb(0 0 0 / 0.5);
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-enter: 360ms;
+  --duration-move: 520ms;           /* finestre che cambiano posto */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --motion-enter: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #141218;
+    --color-text: #f1f0f4;
+    --color-text-muted: #b1adbb;
+    --color-accent: #a6a9ff;
+    --color-accent-hover: #c8caff;
+    --color-on-accent: #141218;
+    --color-marker: #ffd426;
+    --color-on-marker: #141218;
+    --color-border: #37333f;
+    --color-border-strong: #7b7688;
+    --color-focus: #ffd426;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-enter: 0ms;
+    --duration-move: 0ms;
+    --motion-enter: 0px;
+  }
+}

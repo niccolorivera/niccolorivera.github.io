@@ -1,0 +1,17 @@
+{
+  "/img/unimarket/home.png": [1800, 1125],
+  "/img/unimarket/security-lab.png": [1800, 1125],
+  "/img/unimarket/annunci.png": [1800, 976],
+  "/img/sidequest/Homepage.png": [750, 1608],
+  "/img/sidequest/EnergyScreen.png": [748, 1607],
+  "/img/sidequest/DailyTimeline.png": [752, 1604],
+  "/img/sidequest/MissionDetail.png": [753, 1600],
+  "/img/sidequest/ActiveMission.png": [761, 1602],
+  "/img/sidequest/MissionComplete.png": [742, 1606],
+  "/img/sidequest/ProgressScreen.png": [750, 1609],
+  "/img/campagna-beauty/1.png": [800, 999],
+  "/img/campagna-beauty/2.png": [800, 999],
+  "/img/campagna-beauty/3.png": [800, 999],
+  "/img/smart-document-ai/lr_2e-5_loss.png": [640, 480],
+  "/img/smart-document-ai/lr_5e-5_loss.png": [640, 480]
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="{{subtitle}}" />
+    <link rel="icon" href="data:," />
+    <title>{{name}}</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <main style="font-family: system-ui, sans-serif; line-height: 1.65; padding: 1rem; overflow-wrap: anywhere">
+        <h1>{{name}}</h1>
+        <p>Per vedere il sito serve JavaScript. Puoi contattarmi qui:</p>
+        <ul>
+          <li>Email: <a href="mailto:{{email}}">{{email}}</a></li>
+          <li>GitHub: <a href="{{github}}">{{github}}</a></li>
+        </ul>
+      </main>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
