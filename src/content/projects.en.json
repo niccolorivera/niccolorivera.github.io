@@ -149,7 +149,7 @@
           "0.846"
         ],
         [
-          "Evalu\u00adation loss",
+          "Evalu­ation loss",
           "0.376",
           "0.486"
         ]
@@ -169,13 +169,16 @@
   {
     "slug": "sidequest",
     "title": "SideQuest",
-    "summary": "A mobile app concept that suggests micro-activities based on your energy and free time, without applying pressure.",
-    "context": "Interaction design concept, university exercise",
+    "summary": "App concept that suggests micro-activities based on energy and free time, without pressure: now also a working prototype.",
+    "context": "Interaction design concept (university exercise) and working prototype",
     "tags": [
       "Interaction design",
       "UX/UI",
       "Calm technology",
       "Figma",
+      "Working prototype",
+      "React",
+      "TypeScript",
       "Concept"
     ],
     "featured": true,
@@ -191,7 +194,19 @@
       },
       {
         "heading": "The flow",
-        "body": "There are seven screens: Home, Daily energy, Timeline, Mission detail, Active mission, Mission completed and Progress. The names, times and values shown are sample data."
+        "body": "The Figma concept has seven screens: Home, Daily energy, Timeline, Mission detail, Active mission, Mission completed and Progress. The names, times and values shown in the images are sample data."
+      },
+      {
+        "heading": "From concept to prototype",
+        "body": "I then built a working prototype that takes the seven screens and makes them work with real data: free time comes from the commitments you enter, you set your energy with a slider, and Progress counts only what you have actually done. It opens on a phone with nothing to install, and the data stays on the device; if you wish you can create an account to find it again on other devices. The code stays private."
+      },
+      {
+        "heading": "How it chooses suggestions",
+        "body": "Behind it is the Agenda Smart model: each activity gets a score from how well it matches what matters at that moment, its value for wellbeing, and its cost in time and energy. The app says in words why it suggests an activity, without showing scores; anyone who wants can turn on a view with the calculation."
+      },
+      {
+        "heading": "Testing with people",
+        "body": "The next step is to try it with about five people, to find usability problems. With so few people it cannot show that the app improves wellbeing. The results will be added here when they are available."
       },
       {
         "heading": "Possible developments",
@@ -201,11 +216,15 @@
     "facts": [
       {
         "label": "Type",
-        "value": "Concept"
+        "value": "Concept and working prototype"
       },
       {
         "label": "Screens",
         "value": "7"
+      },
+      {
+        "label": "Prototype",
+        "value": "Online, opens on a phone"
       },
       {
         "label": "GitHub repository",
@@ -250,7 +269,7 @@
       }
     ],
     "github": "https://github.com/niccolorivera/sidequest-adaptive-wellbeing-app",
-    "disclaimer": "SideQuest is a concept, not a published app.",
+    "disclaimer": "SideQuest is an online prototype, not an app published in the stores. The code is private.",
     "steps": {
       "heading": "No pressure",
       "items": [
@@ -259,13 +278,17 @@
         "The timer is only a guide",
         "No competitive mechanics"
       ]
+    },
+    "prototype": {
+      "url": "https://sidequest-app-ccz.pages.dev",
+      "label": "Try the prototype (in Italian)"
     }
   },
   {
     "slug": "agenda-smart",
     "title": "Agenda Smart",
-    "summary": "Design of a system that helps you decide how to use your time, from user research to hybrid recommendation.",
-    "context": "Concept for Interaction Design and Recommendation System",
+    "summary": "Design of a system that helps you decide how to use your time; the score is built into the SideQuest prototype.",
+    "context": "Concept for Interaction Design and Recommendation System, with the model built into the prototype",
     "tags": [
       "User research",
       "Interaction design",
@@ -289,13 +312,13 @@
       },
       {
         "heading": "Project status",
-        "body": "It is a concept: I described the model and the interaction, not a working application."
+        "body": "The interaction and the model started as a concept. The score was then built into the SideQuest prototype, with automated tests: activities that do not fit the time or energy of that moment are left out, the others are ranked by score, the weight of affinity changes with the history, activities meant to be repeated have a frequency, and something similar is offered in place of what is liked less. The collaborative filtering part has not been built. So far there has been no testing with people."
       }
     ],
     "facts": [
       {
         "label": "Type",
-        "value": "Concept"
+        "value": "Concept, with the engine built into the prototype"
       },
       {
         "label": "Approach",

@@ -57,7 +57,7 @@ function Steps({ heading, items, className }: { heading: string; items: string[]
 /** Scheda editoriale: ogni progetto ha il suo campo, la sua copertina e i suoi blocchi. */
 export function ProjectStory({ project }: { project: Project }) {
   const { slug, title, summary, context, tags, sections, disclaimer, github, facts = [], images = [] } = project
-  const { countermeasures, steps, table } = project
+  const { countermeasures, steps, table, prototype } = project
   const { lang, t, to, nextProject } = useI18n()
   const next = nextProject(project)
   const field = fieldOf(slug)
@@ -77,6 +77,13 @@ export function ProjectStory({ project }: { project: Project }) {
             <p className="lead">{summary}</p>
             <p className="label">{context}</p>
           </div>
+          {prototype && (
+            <p>
+              <ExternalLink href={prototype.url} hrefLang="it">
+                {prototype.label}
+              </ExternalLink>
+            </p>
+          )}
         </div>
         <div className="pt-12">
           {cover ? (

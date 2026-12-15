@@ -40,6 +40,8 @@ export interface Project {
   /** Parola grande nell'indice per i progetti senza immagini. */
   motif?: string
   github?: string
+  /** Prototipo funzionante online (non il codice, che resta privato). */
+  prototype?: { url: string; label: string }
   disclaimer?: string
 }
 
