@@ -22,8 +22,11 @@
   --field-ink: #141218;
   --field-white: #ffffff;
   --field-cobalt: #2a2fd4;
-  --field-green: #0c5a48;
+  /* Granata, il colore della tesi (UniMarket). */
+  --field-garnet: #9a1c32;
   --field-orange: #ff7a33;
+  /* Verde del logo di SideQuest. */
+  --field-sidequest: #2a7f58;
   --field-yellow: #ffd426;
   --field-bordeaux: #5c1027;
   --field-sky: #a8d8ff;

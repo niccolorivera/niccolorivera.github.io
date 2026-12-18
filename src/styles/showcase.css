@@ -14,8 +14,9 @@
 }
 
 .field-cobalt { --field-bg: var(--field-cobalt); --field-fg: var(--field-white); }
-.field-green { --field-bg: var(--field-green); --field-fg: var(--field-white); }
+.field-garnet { --field-bg: var(--field-garnet); --field-fg: var(--field-white); }
 .field-orange { --field-bg: var(--field-orange); --field-fg: var(--field-ink); }
+.field-sidequest { --field-bg: var(--field-sidequest); --field-fg: var(--field-white); }
 .field-yellow { --field-bg: var(--field-yellow); --field-fg: var(--field-ink); }
 .field-white { --field-bg: var(--field-white); --field-fg: var(--field-ink); }
 .field-ink { --field-bg: var(--field-ink); --field-fg: var(--field-white); }
