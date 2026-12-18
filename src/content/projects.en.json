@@ -296,7 +296,7 @@
       "url": "https://sidequest-app-ccz.pages.dev",
       "label": "Try the prototype (in Italian)"
     },
-    "appScreens": {
+    "gallery": {
       "heading": "The prototype, screen by screen",
       "intro": "These are screens of the working prototype, not drawings. The commitments, energy and missions you see are sample data, entered for the occasion.",
       "images": [
@@ -394,6 +394,17 @@
         "Requirements",
         "Usage scenarios",
         "Low-fidelity prototypes"
+      ]
+    },
+    "gallery": {
+      "heading": "The model in the prototype",
+      "intro": "In the prototype, anyone who wants can turn on a view with the calculation: it shows the formula, the weight of each term for the three suggestions, and what was taken off for time. The values are those of a sample day.",
+      "images": [
+        {
+          "src": "/img/agenda-smart/calcolo.png",
+          "alt": "The calculation screen: the formula with its terms in colour and the three suggestions, each with a segmented bar for affinity, wellbeing and energy",
+          "caption": "The calculation"
+        }
       ]
     }
   },
@@ -518,6 +529,32 @@
         "Snowflake data warehouse",
         "OLAP in Excel",
         "Data mining with WEKA"
+      ]
+    },
+    "gallery": {
+      "heading": "From the exam slides",
+      "intro": "Four screens taken from the slides I presented at the exam: the data warehouse schema, the OLAP slice operation, the choice of the number of clusters with the elbow method, and the decision tree. The slides are in Italian.",
+      "images": [
+        {
+          "src": "/img/bi-automotive/schema-dw.png",
+          "alt": "Slide with the data warehouse relationship schema: the sales table in the middle, linked to date, customer, car, brand and payment",
+          "caption": "Data warehouse schema"
+        },
+        {
+          "src": "/img/bi-automotive/olap-slice.png",
+          "alt": "Slide with the pivot table of sales by brand for 2023, 2024 and 2025 and a commentary on the slice results",
+          "caption": "OLAP slice operation"
+        },
+        {
+          "src": "/img/bi-automotive/gomito.png",
+          "alt": "Slide with the chart of the error as the number of clusters changes, falling until 3 and then flattening out",
+          "caption": "Elbow method"
+        },
+        {
+          "src": "/img/bi-automotive/albero.png",
+          "alt": "Slide with the generated decision tree, which splits sales by amount between bank transfer, credit card and financing",
+          "caption": "J48 decision tree"
+        }
       ]
     }
   },

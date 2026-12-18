@@ -296,7 +296,7 @@
       "url": "https://sidequest-app-ccz.pages.dev",
       "label": "Prova il prototipo"
     },
-    "appScreens": {
+    "gallery": {
       "heading": "Il prototipo, schermata per schermata",
       "intro": "Sono schermate del prototipo funzionante, non disegni. Impegni, energia e missioni che si vedono sono dati di esempio, inseriti per l'occasione.",
       "images": [
@@ -394,6 +394,17 @@
         "Requisiti",
         "Scenari d’uso",
         "Prototipi a bassa fedeltà"
+      ]
+    },
+    "gallery": {
+      "heading": "Il modello nel prototipo",
+      "intro": "Nel prototipo, chi vuole può attivare una vista con il calcolo: mostra la formula, il peso di ogni termine per le tre proposte e ciò che è stato tolto per il tempo. I valori sono quelli di una giornata di esempio.",
+      "images": [
+        {
+          "src": "/img/agenda-smart/calcolo.png",
+          "alt": "Schermata Il calcolo: la formula con i suoi termini a colori e le tre proposte, ognuna con una barra a segmenti per affinità, salute ed energia",
+          "caption": "Il calcolo"
+        }
       ]
     }
   },
@@ -518,6 +529,32 @@
         "Data warehouse snowflake",
         "OLAP in Excel",
         "Data mining con WEKA"
+      ]
+    },
+    "gallery": {
+      "heading": "Dalle slide dell'esame",
+      "intro": "Quattro schermate tratte dalle slide che ho presentato all'esame: lo schema del data warehouse, l'operazione OLAP di slice, la scelta del numero di cluster con il metodo del gomito e l'albero decisionale. Le slide sono in italiano.",
+      "images": [
+        {
+          "src": "/img/bi-automotive/schema-dw.png",
+          "alt": "Slide con lo schema delle relazioni del data warehouse: la tabella delle vendite al centro, collegata a data, cliente, auto, marca e pagamento",
+          "caption": "Schema del data warehouse"
+        },
+        {
+          "src": "/img/bi-automotive/olap-slice.png",
+          "alt": "Slide con la tabella pivot delle vendite per marca negli anni 2023, 2024 e 2025 e il commento dei risultati dello slice",
+          "caption": "OLAP: slice"
+        },
+        {
+          "src": "/img/bi-automotive/gomito.png",
+          "alt": "Slide con il grafico dell'errore al variare del numero di cluster, che scende fino a 3 e poi si appiattisce",
+          "caption": "Metodo del gomito"
+        },
+        {
+          "src": "/img/bi-automotive/albero.png",
+          "alt": "Slide con l'albero decisionale generato, che divide le vendite per importo tra bonifico, carta di credito e finanziamento",
+          "caption": "Albero decisionale J48"
+        }
       ]
     }
   },

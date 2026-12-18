@@ -104,8 +104,18 @@ describe('case study', () => {
     renderAt('/progetti/webapp-php')
     expect(screen.queryByRole('img')).toBeNull()
     cleanup()
-    renderAt('/progetti/agenda-smart')
+    renderAt('/progetti/java-bike-rental')
     expect(screen.queryByRole('img')).toBeNull()
+  })
+
+  it('Agenda Smart: la schermata del calcolo; Business intelligence: quattro slide', () => {
+    renderAt('/progetti/agenda-smart')
+    expect(screen.getAllByRole('img')).toHaveLength(1)
+    expect(screen.getByRole('heading', { name: 'Il modello nel prototipo' })).toBeTruthy()
+    cleanup()
+    renderAt('/progetti/bi-automotive')
+    expect(screen.getAllByRole('img')).toHaveLength(4)
+    expect(screen.getByRole('heading', { name: "Dalle slide dell'esame" })).toBeTruthy()
   })
 
   it('UniMarket: tre schermate e sei coppie vulnerabilità/contromisura', () => {
@@ -143,7 +153,7 @@ describe('case study', () => {
 describe('contenuti', () => {
   it('ogni immagine esiste e le dimensioni dichiarate sono quelle del file', () => {
     for (const src of projects.flatMap((p) => p.previews ?? [])) expect(existsSync(`public${src}`), src).toBe(true)
-    for (const { src } of projects.flatMap((p) => [...(p.images ?? []), ...(p.appScreens?.images ?? [])])) {
+    for (const { src } of projects.flatMap((p) => [...(p.images ?? []), ...(p.gallery?.images ?? [])])) {
       expect(existsSync(`public${src}`), src).toBe(true)
       const png = readFileSync(`public${src}`)
       expect(imageSize(src), src).toEqual({ width: png.readUInt32BE(16), height: png.readUInt32BE(20) })

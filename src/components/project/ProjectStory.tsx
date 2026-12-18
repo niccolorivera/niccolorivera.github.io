@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import type { Project } from '../../content'
+import { imageSize, type Project } from '../../content'
 import { fieldOf } from '../../content/themes'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { useI18n } from '../../i18n/useI18n'
@@ -54,15 +54,18 @@ function Steps({ heading, items, className }: { heading: string; items: string[]
   )
 }
 
-function AppScreens({ data }: { data: NonNullable<Project['appScreens']> }) {
+function Gallery({ data }: { data: NonNullable<Project['gallery']> }) {
+  // Schermate di telefono: file scorrevole; slide o altre immagini larghe: due per riga.
+  const size = imageSize(data.images[0].src)
+  const wide = !!size && size.width > size.height
   return (
-    <section aria-labelledby="schermate-prototipo" className="wide flex flex-col gap-8 pb-section">
+    <section aria-labelledby="galleria" className="wide flex flex-col gap-8 pb-section">
       <div className="flex flex-col gap-4">
-        <h2 id="schermate-prototipo">{data.heading}</h2>
+        <h2 id="galleria">{data.heading}</h2>
         <p className="lead max-w-measure">{data.intro}</p>
       </div>
       {/* Elenco scorrevole: deve essere raggiungibile da tastiera. */}
-      <ul className="app-shots" tabIndex={0} aria-label={data.heading}>
+      <ul className={wide ? 'slide-shots' : 'app-shots'} tabIndex={wide ? undefined : 0} aria-label={data.heading}>
         {data.images.map((image) => (
           <li key={image.src} className="flex flex-col gap-3">
             <Shot image={image} zoom className="shot" />
@@ -77,7 +80,7 @@ function AppScreens({ data }: { data: NonNullable<Project['appScreens']> }) {
 /** Scheda editoriale: ogni progetto ha il suo campo, la sua copertina e i suoi blocchi. */
 export function ProjectStory({ project }: { project: Project }) {
   const { slug, title, summary, context, tags, sections, disclaimer, github, facts = [], images = [] } = project
-  const { countermeasures, steps, table, prototype, appScreens } = project
+  const { countermeasures, steps, table, prototype, gallery } = project
   const { lang, t, to, nextProject } = useI18n()
   const next = nextProject(project)
   const field = fieldOf(slug)
@@ -172,7 +175,7 @@ export function ProjectStory({ project }: { project: Project }) {
         </div>
       )}
 
-      {appScreens && <AppScreens data={appScreens} />}
+      {gallery && <Gallery data={gallery} />}
 
       {steps && <Steps {...steps} className={field.includes('white') ? 'field-cobalt' : 'field-ink'} />}
 

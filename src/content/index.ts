@@ -25,8 +25,8 @@ export interface Project {
   sections: { heading: string; body: string }[]
   facts?: { label: string; value: string }[]
   images?: ProjectImage[]
-  /** Schermate del prototipo funzionante (non i disegni del concept), con una frase che dice che i dati sono d'esempio. */
-  appScreens?: { heading: string; intro: string; images: ProjectImage[] }
+  /** Immagini in più nella scheda, con un'introduzione che dice che cosa sono (schermate del prototipo con dati d'esempio, slide dell'esame). */
+  gallery?: { heading: string; intro: string; images: ProjectImage[] }
   /** Copie ridotte per le anteprime della home, quando gli originali pesano troppo. */
   previews?: string[]
   /** Coppie problema/soluzione: se presenti, la scheda usa il racconto editoriale. */

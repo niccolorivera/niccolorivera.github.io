@@ -286,6 +286,27 @@
   }
 }
 
+/* Slide o immagini larghe nella scheda: una colonna su telefono, due su schermo largo. */
+.slide-shots {
+  display: grid;
+  gap: var(--space-8) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slide-shots .shot {
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+@media (min-width: 48rem) {
+  .slide-shots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Schermate del prototipo nella scheda: file scorrevole su telefono, a capo su schermo largo. */
 .app-shots {
   position: relative;

@@ -36,7 +36,7 @@ function Charts({ project, zoom }: VisualProps) {
 function Phones({ project, zoom }: VisualProps) {
   const { t } = useI18n()
   // In home contano le schermate del prototipo; la scheda del progetto apre con quelle del concept.
-  const images = (!zoom && project.appScreens?.images) || project.images
+  const images = (!zoom && project.gallery?.images) || project.images
 
   return (
     // Elenco scorrevole: deve essere raggiungibile da tastiera.
