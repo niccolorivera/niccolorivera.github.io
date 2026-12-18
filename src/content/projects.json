@@ -198,11 +198,19 @@
       },
       {
         "heading": "Dal concept al prototipo",
-        "body": "Ho poi realizzato un prototipo funzionante, che riprende le sette schermate e le fa lavorare con dati reali: il tempo libero nasce dagli impegni che si inseriscono, l'energia si indica con una barra e i Progressi contano solo ciò che si è fatto davvero. Si apre dal telefono, senza installare nulla, e i dati restano sul dispositivo; chi vuole può creare un account per ritrovarli su più dispositivi. Il codice resta privato."
+        "body": "Ho poi realizzato un prototipo funzionante, che riprende le schermate del concept e le fa lavorare con dati reali: il tempo libero nasce dagli impegni che si inseriscono o che si importano da un file di calendario, l'energia si indica su una barra e i Progressi contano solo ciò che si è fatto davvero. Nel passaggio il linguaggio grafico è cambiato rispetto al Figma: ora ha un logo, una palette propria e un segno a forma di S che ritorna nelle schermate. Si apre dal telefono, senza installare nulla."
+      },
+      {
+        "heading": "Cosa fa il prototipo",
+        "body": "Le proposte seguono la percentuale di energia e tengono conto di ciò che si è appena fatto: dopo un'attività faticosa si preferiscono quelle leggere. Una missione si può seguire passo dopo passo, con un cerchio che guida il respiro quando serve, e alla fine l'energia viene stimata e si può correggere. Un grafico mostra come va la giornata, la schermata Progressi racconta la settimana giorno per giorno."
       },
       {
         "heading": "Come sceglie le proposte",
         "body": "Dietro c'è il modello di Agenda Smart: ogni attività riceve un punteggio dall'affinità con ciò che conta in quel momento, dal valore per il benessere e dal costo in tempo ed energia. L'app dice a parole perché propone un'attività, senza mostrare punteggi; chi vuole può attivare una vista con il calcolo."
+      },
+      {
+        "heading": "Dati e privacy",
+        "body": "Senza account, quello che si inserisce resta sul dispositivo. Chi vuole può creare un account per ritrovare gli stessi dati su più dispositivi: in quel caso si salvano con l'email su server in Irlanda (UE). La foto del profilo e il file di calendario si leggono sul dispositivo e non vengono caricati. Dall'app si possono esportare i dati ed eliminare l'account."
       },
       {
         "heading": "Prova con le persone",
@@ -210,7 +218,7 @@
       },
       {
         "heading": "Possibili sviluppi",
-        "body": "Integrazione con dispositivi indossabili, monitoraggio del sonno, sincronizzazione con il calendario e suggerimenti personalizzati con il machine learning. Nessuna di queste funzioni è realizzata."
+        "body": "Integrazione con dispositivi indossabili, monitoraggio del sonno, sincronizzazione continua con il calendario (oggi si importa un file) e suggerimenti personalizzati con il machine learning. Nessuna di queste funzioni è realizzata."
       }
     ],
     "facts": [
@@ -219,12 +227,12 @@
         "value": "Concept e prototipo funzionante"
       },
       {
-        "label": "Schermate",
+        "label": "Schermate del concept",
         "value": "7"
       },
       {
         "label": "Prototipo",
-        "value": "Online, si apre dal telefono"
+        "value": "Online, in italiano, si apre dal telefono"
       },
       {
         "label": "Repository GitHub",
@@ -268,6 +276,11 @@
         "caption": "Progressi"
       }
     ],
+    "previews": [
+      "/img/sidequest-app/anteprima-home.png",
+      "/img/sidequest-app/anteprima-missione.png",
+      "/img/sidequest-app/anteprima-progressi.png"
+    ],
     "github": "https://github.com/niccolorivera/sidequest-adaptive-wellbeing-app",
     "disclaimer": "SideQuest è un prototipo online, non un'app pubblicata sugli store. Il codice è privato.",
     "steps": {
@@ -282,6 +295,47 @@
     "prototype": {
       "url": "https://sidequest-app-ccz.pages.dev",
       "label": "Prova il prototipo"
+    },
+    "appScreens": {
+      "heading": "Il prototipo, schermata per schermata",
+      "intro": "Sono schermate del prototipo funzionante, non disegni. Impegni, energia e missioni che si vedono sono dati di esempio, inseriti per l'occasione.",
+      "images": [
+        {
+          "src": "/img/sidequest-app/home.png",
+          "alt": "Home del prototipo con energia al 68%, prossimi impegni, una proposta con il pulsante Inizia missione e i numeri di oggi",
+          "caption": "Home"
+        },
+        {
+          "src": "/img/sidequest-app/energia.png",
+          "alt": "Energia giornaliera del prototipo: barra dell'energia, andamento ora per ora e energia nei momenti del giorno",
+          "caption": "Energia giornaliera"
+        },
+        {
+          "src": "/img/sidequest-app/giornata.png",
+          "alt": "La tua giornata: tempo disponibile prima del prossimo impegno, fasce della giornata e impegni",
+          "caption": "La tua giornata"
+        },
+        {
+          "src": "/img/sidequest-app/dettaglio.png",
+          "alt": "Dettaglio di una proposta con durata, intensità, energia prevista dopo la missione, i motivi e i passi guidati",
+          "caption": "Dettaglio"
+        },
+        {
+          "src": "/img/sidequest-app/missione.png",
+          "alt": "Missione in corso con il cerchio che guida il respiro, il tempo attivo e il passo da seguire",
+          "caption": "Missione in corso"
+        },
+        {
+          "src": "/img/sidequest-app/finita.png",
+          "alt": "Missione completata con energia prima e dopo, stima corretta in base alla durata e voto facoltativo",
+          "caption": "Missione completata"
+        },
+        {
+          "src": "/img/sidequest-app/progressi.png",
+          "alt": "Progressi della settimana: missioni e minuti, giorni di fila e tempo per categoria",
+          "caption": "Progressi"
+        }
+      ]
     }
   },
   {
@@ -312,7 +366,7 @@
       },
       {
         "heading": "Stato del progetto",
-        "body": "Interazione e modello nascono come concept. Il punteggio è poi stato realizzato nel prototipo di SideQuest, con test automatici: restano escluse le attività che non entrano nel tempo o nell'energia di quel momento, le altre si ordinano per punteggio, il peso dell'affinità cambia con lo storico, le attività da ripetere hanno una frequenza e a ciò che piace meno si propone qualcosa di simile. La parte di collaborative filtering non è realizzata. Per ora nessuna prova con persone."
+        "body": "Interazione e modello nascono come concept. Il punteggio è poi stato realizzato nel prototipo di SideQuest, con test automatici: restano escluse le attività che non entrano nel tempo o nell'energia di quel momento, le altre si ordinano per punteggio, il peso dell'affinità cambia con lo storico, le attività da ripetere hanno una frequenza e a ciò che piace meno si propone qualcosa di simile. Nel prototipo il calcolo ha qualche termine in più rispetto alla formula del concept: la percentuale di energia e ciò che si è fatto da poco. Sono ipotesi da verificare. La parte di collaborative filtering non è realizzata. Per ora nessuna prova con persone."
       }
     ],
     "facts": [

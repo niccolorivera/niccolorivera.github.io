@@ -143,7 +143,7 @@ describe('case study', () => {
 describe('contenuti', () => {
   it('ogni immagine esiste e le dimensioni dichiarate sono quelle del file', () => {
     for (const src of projects.flatMap((p) => p.previews ?? [])) expect(existsSync(`public${src}`), src).toBe(true)
-    for (const { src } of projects.flatMap((p) => p.images ?? [])) {
+    for (const { src } of projects.flatMap((p) => [...(p.images ?? []), ...(p.appScreens?.images ?? [])])) {
       expect(existsSync(`public${src}`), src).toBe(true)
       const png = readFileSync(`public${src}`)
       expect(imageSize(src), src).toEqual({ width: png.readUInt32BE(16), height: png.readUInt32BE(20) })

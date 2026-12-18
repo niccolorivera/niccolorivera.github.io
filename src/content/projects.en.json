@@ -198,11 +198,19 @@
       },
       {
         "heading": "From concept to prototype",
-        "body": "I then built a working prototype that takes the seven screens and makes them work with real data: free time comes from the commitments you enter, you set your energy with a slider, and Progress counts only what you have actually done. It opens on a phone with nothing to install, and the data stays on the device; if you wish you can create an account to find it again on other devices. The code stays private."
+        "body": "I then built a working prototype that takes the concept's screens and makes them work with real data: free time comes from the commitments you enter or import from a calendar file, you set your energy on a slider, and Progress counts only what you have actually done. On the way the visual language moved on from the Figma: it now has a logo, a palette of its own and an S-shaped mark that returns across the screens. It opens on a phone with nothing to install."
+      },
+      {
+        "heading": "What the prototype does",
+        "body": "Suggestions follow the energy percentage and take into account what you have just done: after a demanding activity, lighter ones are preferred. A mission can be followed step by step, with a circle that guides your breathing when needed, and at the end your energy is estimated and can be corrected. A chart shows how the day is going, and the Progress screen tells the week day by day."
       },
       {
         "heading": "How it chooses suggestions",
         "body": "Behind it is the Agenda Smart model: each activity gets a score from how well it matches what matters at that moment, its value for wellbeing, and its cost in time and energy. The app says in words why it suggests an activity, without showing scores; anyone who wants can turn on a view with the calculation."
+      },
+      {
+        "heading": "Data and privacy",
+        "body": "Without an account, what you enter stays on the device. If you wish you can create an account to find the same data on several devices: in that case it is saved with your email on servers in Ireland (EU). The profile photo and the calendar file are read on the device and are not uploaded. From the app you can export your data and delete your account."
       },
       {
         "heading": "Testing with people",
@@ -210,7 +218,7 @@
       },
       {
         "heading": "Possible developments",
-        "body": "Integration with wearable devices, sleep tracking, calendar synchronisation and personalised suggestions using machine learning. None of these features has been built."
+        "body": "Integration with wearable devices, sleep tracking, continuous calendar synchronisation (today you import a file) and personalised suggestions using machine learning. None of these features has been built."
       }
     ],
     "facts": [
@@ -219,12 +227,12 @@
         "value": "Concept and working prototype"
       },
       {
-        "label": "Screens",
+        "label": "Concept screens",
         "value": "7"
       },
       {
         "label": "Prototype",
-        "value": "Online, opens on a phone"
+        "value": "Online, in Italian, opens on a phone"
       },
       {
         "label": "GitHub repository",
@@ -268,6 +276,11 @@
         "caption": "Progress"
       }
     ],
+    "previews": [
+      "/img/sidequest-app/anteprima-home.png",
+      "/img/sidequest-app/anteprima-missione.png",
+      "/img/sidequest-app/anteprima-progressi.png"
+    ],
     "github": "https://github.com/niccolorivera/sidequest-adaptive-wellbeing-app",
     "disclaimer": "SideQuest is an online prototype, not an app published in the stores. The code is private.",
     "steps": {
@@ -282,6 +295,47 @@
     "prototype": {
       "url": "https://sidequest-app-ccz.pages.dev",
       "label": "Try the prototype (in Italian)"
+    },
+    "appScreens": {
+      "heading": "The prototype, screen by screen",
+      "intro": "These are screens of the working prototype, not drawings. The commitments, energy and missions you see are sample data, entered for the occasion.",
+      "images": [
+        {
+          "src": "/img/sidequest-app/home.png",
+          "alt": "Prototype home with energy at 68%, upcoming commitments, a suggestion with a Start mission button and today's numbers",
+          "caption": "Home"
+        },
+        {
+          "src": "/img/sidequest-app/energia.png",
+          "alt": "Daily energy in the prototype: energy slider, hour-by-hour trend and energy across the moments of the day",
+          "caption": "Daily energy"
+        },
+        {
+          "src": "/img/sidequest-app/giornata.png",
+          "alt": "Your day: free time before the next commitment, bands of the day and commitments",
+          "caption": "Your day"
+        },
+        {
+          "src": "/img/sidequest-app/dettaglio.png",
+          "alt": "Detail of a suggestion with duration, intensity, expected energy after the mission, the reasons and the guided steps",
+          "caption": "Detail"
+        },
+        {
+          "src": "/img/sidequest-app/missione.png",
+          "alt": "Mission in progress with the circle that guides breathing, active time and the step to follow",
+          "caption": "Mission in progress"
+        },
+        {
+          "src": "/img/sidequest-app/finita.png",
+          "alt": "Mission completed with energy before and after, an estimate based on duration and an optional rating",
+          "caption": "Mission completed"
+        },
+        {
+          "src": "/img/sidequest-app/progressi.png",
+          "alt": "Weekly progress: missions and minutes, days in a row and time spent in each category",
+          "caption": "Progress"
+        }
+      ]
     }
   },
   {
@@ -312,7 +366,7 @@
       },
       {
         "heading": "Project status",
-        "body": "The interaction and the model started as a concept. The score was then built into the SideQuest prototype, with automated tests: activities that do not fit the time or energy of that moment are left out, the others are ranked by score, the weight of affinity changes with the history, activities meant to be repeated have a frequency, and something similar is offered in place of what is liked less. The collaborative filtering part has not been built. So far there has been no testing with people."
+        "body": "The interaction and the model started as a concept. The score was then built into the SideQuest prototype, with automated tests: activities that do not fit the time or energy of that moment are left out, the others are ranked by score, the weight of affinity changes with the history, activities meant to be repeated have a frequency, and something similar is offered in place of what is liked less. In the prototype the calculation has a few more terms than the concept's formula: the energy percentage and what has been done recently. These are hypotheses to be checked. The collaborative filtering part has not been built. So far there has been no testing with people."
       }
     ],
     "facts": [

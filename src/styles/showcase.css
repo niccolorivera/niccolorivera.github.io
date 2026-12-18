@@ -286,6 +286,40 @@
   }
 }
 
+/* Schermate del prototipo nella scheda: file scorrevole su telefono, a capo su schermo largo. */
+.app-shots {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-2) 0 var(--space-4);
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.app-shots > li {
+  flex: 0 0 min(62vw, 15rem);
+}
+
+.app-shots .shot {
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+@media (min-width: 64rem) {
+  .app-shots {
+    flex-wrap: wrap;
+    row-gap: var(--space-8);
+  }
+
+  .app-shots > li {
+    flex-basis: 14rem;
+  }
+}
+
 .formula {
   font-family: var(--font-display);
   font-size: clamp(2.25rem, 11.5vw, 6.5rem);

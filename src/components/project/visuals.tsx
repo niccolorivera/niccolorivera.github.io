@@ -35,11 +35,13 @@ function Charts({ project, zoom }: VisualProps) {
 
 function Phones({ project, zoom }: VisualProps) {
   const { t } = useI18n()
+  // In home contano le schermate del prototipo; la scheda del progetto apre con quelle del concept.
+  const images = (!zoom && project.appScreens?.images) || project.images
 
   return (
     // Elenco scorrevole: deve essere raggiungibile da tastiera.
     <ul className="phones" tabIndex={0} aria-label={fill(t.screensOf, { title: project.title })}>
-      {project.images?.map((image) => (
+      {images?.map((image) => (
         <li key={image.src} className="flex flex-col gap-3">
           <Shot image={image} zoom={zoom} className="shot" />
           <span className="label">{image.caption}</span>

@@ -54,10 +54,30 @@ function Steps({ heading, items, className }: { heading: string; items: string[]
   )
 }
 
+function AppScreens({ data }: { data: NonNullable<Project['appScreens']> }) {
+  return (
+    <section aria-labelledby="schermate-prototipo" className="wide flex flex-col gap-8 pb-section">
+      <div className="flex flex-col gap-4">
+        <h2 id="schermate-prototipo">{data.heading}</h2>
+        <p className="lead max-w-measure">{data.intro}</p>
+      </div>
+      {/* Elenco scorrevole: deve essere raggiungibile da tastiera. */}
+      <ul className="app-shots" tabIndex={0} aria-label={data.heading}>
+        {data.images.map((image) => (
+          <li key={image.src} className="flex flex-col gap-3">
+            <Shot image={image} zoom className="shot" />
+            <span className="label">{image.caption}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 /** Scheda editoriale: ogni progetto ha il suo campo, la sua copertina e i suoi blocchi. */
 export function ProjectStory({ project }: { project: Project }) {
   const { slug, title, summary, context, tags, sections, disclaimer, github, facts = [], images = [] } = project
-  const { countermeasures, steps, table, prototype } = project
+  const { countermeasures, steps, table, prototype, appScreens } = project
   const { lang, t, to, nextProject } = useI18n()
   const next = nextProject(project)
   const field = fieldOf(slug)
@@ -151,6 +171,8 @@ export function ProjectStory({ project }: { project: Project }) {
           ))}
         </div>
       )}
+
+      {appScreens && <AppScreens data={appScreens} />}
 
       {steps && <Steps {...steps} className={field.includes('white') ? 'field-cobalt' : 'field-ink'} />}
 
